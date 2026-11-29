@@ -41,14 +41,15 @@ func AuthMiddleware(manager *database.TenantClientManager, jwtSecret []byte) ech
 				return c.JSON(http.StatusForbidden, common.Response{Message: "token does not belong to any account"})
 			}
 
-			if err := manager.IsAccountAccessible(c.Request().Context(), claims.AccountSlug); err != nil {
+			accountID, err := manager.IsAccountAccessible(c.Request().Context(), claims.AccountSlug)
+			if err != nil {
 				if errors.Is(err, database.ErrAccountSuspended) {
 					return c.JSON(http.StatusForbidden, common.Response{Message: "account is suspended or cancelled"})
 				}
 				return c.JSON(http.StatusForbidden, common.Response{Message: "account not found"})
 			}
 
-			client, err := manager.GetOrCreate(claims.AccountSlug)
+			client, err := manager.GetOrCreate(accountID)
 			if err != nil {
 				return c.JSON(http.StatusInternalServerError, common.Response{Message: "failed to resolve tenant"})
 			}

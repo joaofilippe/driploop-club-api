@@ -69,7 +69,7 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 
 	// Demo Account
 	const demoSlug = "demo"
-	_, err = client.Account.Create().
+	demoAcc, err := client.Account.Create().
 		SetID(uuid.New()).
 		SetName("Demo").
 		SetEmail("demo@demo.com").
@@ -85,18 +85,18 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 	}
 
 	// Provision tenant schema + seed tenant data
-	if err := manager.CreateTenantSchema(ctx, demoSlug); err != nil {
+	if err := manager.CreateTenantSchema(ctx, demoAcc.ID.String()); err != nil {
 		log.Printf("[Seeder] Failed to provision demo tenant schema: %v\n", err)
 		return
 	}
 
-	if err := manager.CreateTenantOwner(ctx, demoSlug, "admin@demo.com", "Demo", "admin", "12345678"); err != nil {
+	if err := manager.CreateTenantOwner(ctx, demoAcc.ID.String(), "admin@demo.com", "Demo", "admin", "12345678"); err != nil {
 		log.Printf("[Seeder] Failed to create demo tenant owner: %v\n", err)
 	}
 
 	// Demot Account
 	const demotSlug = "demot"
-	_, err = client.Account.Create().
+	demotAcc, err := client.Account.Create().
 		SetID(uuid.New()).
 		SetName("Demot").
 		SetEmail("demot@demot.com").
@@ -111,12 +111,12 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 		return
 	}
 
-	if err := manager.CreateTenantSchema(ctx, demotSlug); err != nil {
+	if err := manager.CreateTenantSchema(ctx, demotAcc.ID.String()); err != nil {
 		log.Printf("[Seeder] Failed to provision demot tenant schema: %v\n", err)
 		return
 	}
 
-	if err := manager.CreateTenantOwner(ctx, demotSlug, "admin@demot.com", "Demot", "admin", "12345678"); err != nil {
+	if err := manager.CreateTenantOwner(ctx, demotAcc.ID.String(), "admin@demot.com", "Demot", "admin", "12345678"); err != nil {
 		log.Printf("[Seeder] Failed to create demot tenant owner: %v\n", err)
 	}
 

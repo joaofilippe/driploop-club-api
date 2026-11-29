@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/google/uuid"
@@ -43,32 +44,44 @@ func NewTenantClientManager(baseURL string, globalDB *sql.DB, globalClient *ent.
 	}
 }
 
-// IsAccountAccessible returns nil if the account exists and its subscription
-// status allows access (trial or active). Returns ErrAccountSuspended or
-// ErrAccountNotFound otherwise.
-func (m *TenantClientManager) IsAccountAccessible(ctx context.Context, slug string) error {
+// ResolveAccountID looks up an account by slug and returns its ID.
+func (m *TenantClientManager) ResolveAccountID(ctx context.Context, slug string) (string, error) {
 	acc, err := m.globalClient.Account.Query().
 		Where(account.SlugEQ(slug)).
-		Select(account.FieldSubscriptionStatus, account.FieldActive).
+		Select(account.FieldID).
 		First(ctx)
 	if err != nil {
-		return ErrAccountNotFound
+		return "", ErrAccountNotFound
+	}
+	return acc.ID.String(), nil
+}
+
+// IsAccountAccessible returns the account ID if the account exists and its
+// subscription status allows access (trial or active). Returns ErrAccountSuspended
+// or ErrAccountNotFound otherwise.
+func (m *TenantClientManager) IsAccountAccessible(ctx context.Context, slug string) (string, error) {
+	acc, err := m.globalClient.Account.Query().
+		Where(account.SlugEQ(slug)).
+		Select(account.FieldID, account.FieldSubscriptionStatus, account.FieldActive).
+		First(ctx)
+	if err != nil {
+		return "", ErrAccountNotFound
 	}
 	if !acc.Active {
-		return ErrAccountSuspended
+		return "", ErrAccountSuspended
 	}
 	switch acc.SubscriptionStatus {
 	case "active", "trial":
-		return nil
+		return acc.ID.String(), nil
 	default:
-		return ErrAccountSuspended
+		return "", ErrAccountSuspended
 	}
 }
 
-// GetOrCreate returns the cached tenant client or creates a new one.
-func (m *TenantClientManager) GetOrCreate(slug string) (*ent.Client, error) {
+// GetOrCreate returns the cached tenant client or creates a new one for accountID.
+func (m *TenantClientManager) GetOrCreate(accountID string) (*ent.Client, error) {
 	m.mu.RLock()
-	c, ok := m.clients[slug]
+	c, ok := m.clients[accountID]
 	m.mu.RUnlock()
 	if ok {
 		return c, nil
@@ -78,22 +91,22 @@ func (m *TenantClientManager) GetOrCreate(slug string) (*ent.Client, error) {
 	defer m.mu.Unlock()
 
 	// Double-check after acquiring write lock.
-	if c, ok = m.clients[slug]; ok {
+	if c, ok = m.clients[accountID]; ok {
 		return c, nil
 	}
 
-	c, err := m.newTenantClient(slug)
+	c, err := m.newTenantClient(accountID)
 	if err != nil {
 		return nil, err
 	}
-	m.clients[slug] = c
+	m.clients[accountID] = c
 	return c, nil
 }
 
 // CreateTenantSchema creates the PostgreSQL schema for a new account and
 // runs Ent auto-migration so that tenant tables are created inside it.
-func (m *TenantClientManager) CreateTenantSchema(ctx context.Context, slug string) error {
-	schemaName := tenantSchemaName(slug)
+func (m *TenantClientManager) CreateTenantSchema(ctx context.Context, accountID string) error {
+	schemaName := tenantSchemaName(accountID)
 
 	// 1. Create the PostgreSQL schema.
 	if _, err := m.globalDB.ExecContext(ctx,
@@ -103,21 +116,21 @@ func (m *TenantClientManager) CreateTenantSchema(ctx context.Context, slug strin
 	}
 
 	// 2. Get (or create) the tenant-scoped Ent client.
-	tenantClient, err := m.GetOrCreate(slug)
+	tenantClient, err := m.GetOrCreate(accountID)
 	if err != nil {
-		return fmt.Errorf("get tenant client for %q: %w", slug, err)
+		return fmt.Errorf("get tenant client for %q: %w", accountID, err)
 	}
 
 	// 3. Run migration for tenant tables only.
-	// The tenant client's search_path is "account_{slug}, public", so tables are
-	// created inside account_{slug}. Public tables are intentionally excluded.
+	// The tenant client's search_path is "account_{id}, public", so tables are
+	// created inside account_{id}. Public tables are intentionally excluded.
 	if err := MigrateTenant(ctx, tenantClient); err != nil {
 		return fmt.Errorf("migrate tenant schema %q: %w", schemaName, err)
 	}
 
 	// 4. Seed demo data on development environments.
 	if m.isDev {
-		SeedTenant(ctx, tenantClient, slug)
+		SeedTenant(ctx, tenantClient, accountID)
 	}
 
 	return nil
@@ -125,10 +138,10 @@ func (m *TenantClientManager) CreateTenantSchema(ctx context.Context, slug strin
 
 // CreateTenantOwner creates the first admin User inside the tenant schema.
 // The password is hashed with bcrypt before storing.
-func (m *TenantClientManager) CreateTenantOwner(ctx context.Context, slug, email, name, username, password string) error {
-	tenantClient, err := m.GetOrCreate(slug)
+func (m *TenantClientManager) CreateTenantOwner(ctx context.Context, accountID, email, name, username, password string) error {
+	tenantClient, err := m.GetOrCreate(accountID)
 	if err != nil {
-		return fmt.Errorf("get tenant client for %q: %w", slug, err)
+		return fmt.Errorf("get tenant client for %q: %w", accountID, err)
 	}
 
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
@@ -147,19 +160,19 @@ func (m *TenantClientManager) CreateTenantOwner(ctx context.Context, slug, email
 	return err
 }
 
-func (m *TenantClientManager) newTenantClient(slug string) (*ent.Client, error) {
+func (m *TenantClientManager) newTenantClient(accountID string) (*ent.Client, error) {
 	cfg, err := pgx.ParseConfig(m.baseURL)
 	if err != nil {
 		return nil, fmt.Errorf("parse database URL: %w", err)
 	}
 
 	// Set search_path so every connection in this pool targets the tenant schema first.
-	cfg.RuntimeParams["search_path"] = fmt.Sprintf(`"%s", public`, tenantSchemaName(slug))
+	cfg.RuntimeParams["search_path"] = fmt.Sprintf(`"%s", public`, tenantSchemaName(accountID))
 
 	connStr := stdlib.RegisterConnConfig(cfg)
 	db, err := sql.Open("pgx", connStr)
 	if err != nil {
-		return nil, fmt.Errorf("open tenant db for %q: %w", slug, err)
+		return nil, fmt.Errorf("open tenant db for %q: %w", accountID, err)
 	}
 	db.SetMaxOpenConns(3)
 	db.SetMaxIdleConns(1)
@@ -168,6 +181,6 @@ func (m *TenantClientManager) newTenantClient(slug string) (*ent.Client, error) 
 	return ent.NewClient(ent.Driver(drv)), nil
 }
 
-func tenantSchemaName(slug string) string {
-	return "account_" + slug
+func tenantSchemaName(accountID string) string {
+	return "account_" + strings.ReplaceAll(accountID, "-", "_")
 }

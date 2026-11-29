@@ -40,7 +40,7 @@ func (s *AccountService) Create(ctx context.Context, input model.CreateAccountIn
 		return nil, "", err
 	}
 
-	if err := s.schemaCreator.CreateTenantSchema(ctx, acc.Slug); err != nil {
+	if err := s.schemaCreator.CreateTenantSchema(ctx, acc.ID); err != nil {
 		return nil, "", fmt.Errorf("provisioning tenant schema: %w", err)
 	}
 
@@ -50,7 +50,7 @@ func (s *AccountService) Create(ctx context.Context, input model.CreateAccountIn
 	}
 
 	username := strings.SplitN(acc.Email, "@", 2)[0]
-	if err := s.schemaCreator.CreateTenantOwner(ctx, acc.Slug, acc.Email, acc.Name, username, password); err != nil {
+	if err := s.schemaCreator.CreateTenantOwner(ctx, acc.ID, acc.Email, acc.Name, username, password); err != nil {
 		return nil, "", fmt.Errorf("creating tenant owner: %w", err)
 	}
 

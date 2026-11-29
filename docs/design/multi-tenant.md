@@ -26,18 +26,17 @@ Drip Loop (plataforma)
 
 ## Estratégia de Isolamento: Schema-per-Tenant
 
-O isolamento é feito no banco de dados por meio de **schemas PostgreSQL dedicados**. Quando uma Account é criada, a infra provisiona automaticamente um schema `account_{slug}`:
+O isolamento é feito no banco de dados por meio de **schemas PostgreSQL dedicados**. Quando uma Account é criada, a infra provisiona automaticamente um schema `account_{id}` (com o UUID da conta usando `_` no lugar de `-`):
 
 | Schema | Tabelas |
 |--------|---------|
 | `public` | `accounts`, `account_plans`, `users` (globais, compartilhadas) |
-| `account_café_do_norte` | `customers`, `plans`, `products`, `subscriptions` |
-| `account_vinhos_sul` | `customers`, `plans`, `products`, `subscriptions` |
+| `account_<uuid_com_underscores>` | `customers`, `plans`, `products`, `subscriptions`, `users` |
 
 O roteamento para o schema correto acontece via `search_path` do PostgreSQL. Cada tenant recebe um `*sql.DB` exclusivo, configurado com:
 
 ```
-search_path = "account_{slug}", public
+search_path = "account_{id}", public
 ```
 
 Com esse `search_path`, as queries do Ent lêem as tabelas tenant do schema isolado e ainda enxergam as tabelas globais (como `account_plans`) a partir de `public`, sem necessitar de prefixação explícita.
@@ -68,12 +67,12 @@ Uma `Account` referencia seu `AccountPlan` via `account_plan_id`. O campo é opc
 ```
 CreateAccountInput → usecase → Account salva em public.accounts
                              ↓
-                    schemaCreator.CreateTenantSchema(ctx, slug)
+                    schemaCreator.CreateTenantSchema(ctx, accountID)
                              ↓
-               CREATE SCHEMA IF NOT EXISTS "account_{slug}"
+               CREATE SCHEMA IF NOT EXISTS "account_{id}"
                              ↓
                Ent auto-migration no novo schema
-               (cria customers, plans, products, subscriptions)
+               (cria customers, plans, products, subscriptions, users)
 ```
 
 A interface `account.SchemaCreator` (definida na camada de domínio em [internal/domain/account/schema.go](../../internal/domain/account/schema.go)) é implementada pelo `TenantClientManager` na camada de infra. Isso garante que o domínio não dependa de detalhes de banco de dados.
@@ -104,8 +103,8 @@ Request com JWT
 AuthMiddleware
   1. Extrai e valida o JWT (HMAC)
   2. Lê claim account_slug do token
-  3. IsAccountAccessible(slug) → verifica status no banco global
-  4. TenantClientManager.GetOrCreate(slug) → retorna *ent.Client do tenant
+  3. IsAccountAccessible(slug) → verifica status no banco global e retorna accountID
+  4. TenantClientManager.GetOrCreate(accountID) → retorna *ent.Client do tenant
   5. Injeta o client no contexto via tenantctx.WithTenantClient(...)
   6. Injeta as claims (UserID, AccountSlug, Role) via authctx.WithClaims(...)
       │

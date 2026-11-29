@@ -63,7 +63,7 @@ It exposes two functions:
 | **AccountPlan** | Name: `Demo` — free, up to 100 customers, 5 plans, 20 products |
 | **Account** | Name: `Demo`, slug: `demo`, email: `demo@demo.com` <br> Name: `Demot`, slug: `demot`, email: `demot@demot.com` |
 
-After the Account is created, `CreateTenantSchema` is called, which provisions the schemas (`demo` and `demot`) and invokes `SeedTenant`.
+After the Account is created, `CreateTenantSchema` is called with the account's ID (`account_<id>`), which provisions the schemas and invokes `SeedTenant`.
 
 #### Tenant Schema (`SeedTenant`, slug `demo`)
 
