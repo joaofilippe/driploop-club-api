@@ -58,7 +58,7 @@ func TestUserHandler_Create_Success(t *testing.T) {
 		},
 	}
 	h := userhandler.NewUserHandler(svc)
-	c, rec := newEchoContext(http.MethodPost, `{"email":"test@test.com","type":"individual","role":"admin"}`)
+	c, rec := newEchoContext(http.MethodPost, `{"email":"test@test.com","password":"secret123","type":"individual","role":"admin"}`)
 
 	if err := h.Create(c); err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -87,7 +87,7 @@ func TestUserHandler_Create_ServiceError(t *testing.T) {
 		},
 	}
 	h := userhandler.NewUserHandler(svc)
-	c, rec := newEchoContext(http.MethodPost, `{"email":"err@test.com","type":"individual","role":"admin"}`)
+	c, rec := newEchoContext(http.MethodPost, `{"email":"err@test.com","password":"secret123","type":"individual","role":"admin"}`)
 
 	if err := h.Create(c); err != nil {
 		t.Fatalf("unexpected error: %v", err)

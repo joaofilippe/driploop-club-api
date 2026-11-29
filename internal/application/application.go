@@ -2,6 +2,7 @@ package application
 
 import (
 	"context"
+	"database/sql"
 	"log"
 
 	"github.com/joaofilippe/driploop-club-api/ent"
@@ -65,9 +66,15 @@ func (a *Application) initServices(ctx context.Context, client *ent.Client, cfg 
 		log.Printf("Failed migrating public schema: %v", err)
 	}
 
-	a.TenantManager = database.NewTenantClientManager(cfg.DatabaseURL, a.dbConnection.GetDB().DB, a.entClient, cfg.IsDevelopment())
+	var sqlDB *sql.DB
+	if a.dbConnection != nil && a.dbConnection.GetDB() != nil {
+		sqlDB = a.dbConnection.GetDB().DB
+	}
+	a.TenantManager = database.NewTenantClientManager(cfg.DatabaseURL, sqlDB, a.entClient, cfg.IsDevelopment())
 
-	database.SeedAll(ctx, a.entClient, cfg, a.TenantManager)
+	if sqlDB != nil {
+		database.SeedAll(ctx, a.entClient, cfg, a.TenantManager)
+	}
 
 	userRepo := userrepo.NewUserEntRepository(a.entClient)
 	accountRepo := accountrepo.NewAccountEntRepository(a.entClient)
