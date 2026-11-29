@@ -45,7 +45,7 @@
       "name": "Auth",
       "item": [
         {
-          "name": "Login (email)",
+          "name": "Login (email) — System User",
           "event": [
             {
               "listen": "test",
