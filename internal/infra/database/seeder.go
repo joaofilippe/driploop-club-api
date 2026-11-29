@@ -6,6 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/joaofilippe/driploop-club-api/ent"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
 	"github.com/joaofilippe/driploop-club-api/ent/systemuser"
 	"github.com/joaofilippe/driploop-club-api/internal/config"
 	"github.com/joaofilippe/driploop-club-api/internal/test/faker"
@@ -51,8 +52,8 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 		log.Printf("[Seeder] Failed to seed system user: %v\n", err)
 	}
 
-	// Demo AccountPlan
-	plan, err := client.AccountPlan.Create().
+	// AccountPlans
+	demoPlan, err := client.AccountPlan.Create().
 		SetID(uuid.New()).
 		SetName("Demo").
 		SetDescription("Plano demonstração para avaliação da plataforma.").
@@ -63,89 +64,153 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 		SetActive(true).
 		Save(ctx)
 	if err != nil {
-		log.Printf("[Seeder] Failed to seed account plan: %v\n", err)
+		log.Printf("[Seeder] Failed to seed demo account plan: %v\n", err)
 		return
 	}
 
-	// Demo Account
-	const demoSlug = "demo"
-	demoAcc, err := client.Account.Create().
+	proPlan, err := client.AccountPlan.Create().
 		SetID(uuid.New()).
-		SetName("Demo").
-		SetEmail("demo@demo.com").
-		SetDocument("00.000.000/0001-00").
-		SetSlug(demoSlug).
-		SetAccountPlanID(plan.ID).
-		SetSubscriptionStatus("trial").
+		SetName("Pro").
+		SetDescription("Plano profissional para clubes em crescimento.").
+		SetPrice(99.90).
+		SetMaxCustomers(1000).
+		SetMaxPlans(20).
+		SetMaxProducts(100).
 		SetActive(true).
 		Save(ctx)
 	if err != nil {
-		log.Printf("[Seeder] Failed to seed demo account: %v\n", err)
-		return
+		log.Printf("[Seeder] Failed to seed pro account plan: %v\n", err)
+		proPlan = demoPlan
 	}
 
-	// Provision tenant schema + seed tenant data
-	if err := manager.CreateTenantSchema(ctx, demoAcc.ID.String()); err != nil {
-		log.Printf("[Seeder] Failed to provision demo tenant schema: %v\n", err)
-		return
+	type seedUserSpec struct {
+		email    string
+		name     string
+		username string
+		role     string
+	}
+	type seedAccountSpec struct {
+		name               string
+		email              string
+		document           string
+		slug               string
+		domain             string
+		subscriptionStatus string
+		planID             uuid.UUID
+		ownerEmail         string
+		extraUsers         []seedUserSpec
 	}
 
-	if _, err := client.AccountDomain.Create().
-		SetID(uuid.New()).
-		SetDomain("demo.com").
-		SetAccountID(demoAcc.ID).
-		Save(ctx); err != nil {
-		log.Printf("[Seeder] Failed to seed demo account domain: %v\n", err)
+	accounts := []seedAccountSpec{
+		{
+			name:               "Demo",
+			email:              "demo@demo.com",
+			document:           "00.000.000/0001-00",
+			slug:               "demo",
+			domain:             "demo.com",
+			subscriptionStatus: "trial",
+			planID:             demoPlan.ID,
+			ownerEmail:         "admin@demo.com",
+			extraUsers: []seedUserSpec{
+				{email: "joao@gmail.com", name: "João Gmail", username: "joao.gmail", role: "operations"},
+			},
+		},
+		{
+			name:               "Demot",
+			email:              "demot@demot.com",
+			document:           "00.000.000/0001-01",
+			slug:               "demot",
+			domain:             "demot.com",
+			subscriptionStatus: "trial",
+			planID:             demoPlan.ID,
+			ownerEmail:         "admin@demot.com",
+			extraUsers: []seedUserSpec{
+				{email: "joao@gmail.com", name: "João Gmail", username: "joao.gmail", role: "operations"},
+				{email: "maria@outlook.com", name: "Maria Outlook", username: "maria.outlook", role: "operations"},
+			},
+		},
+		{
+			name:               "Café do Norte",
+			email:              "contato@cafedonorte.com.br",
+			document:           "11.111.111/0001-11",
+			slug:               "cafe-do-norte",
+			domain:             "cafedonorte.com.br",
+			subscriptionStatus: "active",
+			planID:             proPlan.ID,
+			ownerEmail:         "admin@cafedonorte.com.br",
+			extraUsers: []seedUserSpec{
+				{email: "joao@gmail.com", name: "João Gmail", username: "joao.gmail", role: "operations"},
+			},
+		},
+		{
+			name:               "Torra Artesanal",
+			email:              "contato@torraartesanal.com.br",
+			document:           "22.222.222/0001-22",
+			slug:               "torra-artesanal",
+			domain:             "torraartesanal.com.br",
+			subscriptionStatus: "active",
+			planID:             proPlan.ID,
+			ownerEmail:         "admin@torraartesanal.com.br",
+			extraUsers: []seedUserSpec{
+				{email: "maria@outlook.com", name: "Maria Outlook", username: "maria.outlook", role: "operations"},
+			},
+		},
+		{
+			name:               "Clube do Grão",
+			email:              "contato@clubedograo.com.br",
+			document:           "33.333.333/0001-33",
+			slug:               "clube-do-grao",
+			domain:             "clubedograo.com.br",
+			subscriptionStatus: "trial",
+			planID:             demoPlan.ID,
+			ownerEmail:         "admin@clubedograo.com.br",
+			extraUsers: []seedUserSpec{
+				{email: "carlos@gmail.com", name: "Carlos Gmail", username: "carlos.gmail", role: "operations"},
+			},
+		},
 	}
 
-	if err := manager.CreateTenantOwner(ctx, demoAcc.ID.String(), "admin@demo.com", "Demo", "admin", "12345678"); err != nil {
-		log.Printf("[Seeder] Failed to create demo tenant owner: %v\n", err)
-	}
-	if err := manager.CreateTenantUser(ctx, demoAcc.ID.String(), "joao@gmail.com", "João Gmail", "joao.gmail", "12345678", "operations"); err != nil {
-		log.Printf("[Seeder] Failed to create demo generic email user: %v\n", err)
+	for _, spec := range accounts {
+		acc, err := client.Account.Create().
+			SetID(uuid.New()).
+			SetName(spec.name).
+			SetEmail(spec.email).
+			SetDocument(spec.document).
+			SetSlug(spec.slug).
+			SetAccountPlanID(spec.planID).
+			SetSubscriptionStatus(account.SubscriptionStatus(spec.subscriptionStatus)).
+			SetActive(true).
+			Save(ctx)
+		if err != nil {
+			log.Printf("[Seeder] Failed to seed account %q: %v\n", spec.slug, err)
+			continue
+		}
+
+		if err := manager.CreateTenantSchema(ctx, acc.ID.String()); err != nil {
+			log.Printf("[Seeder] Failed to provision tenant schema for %q: %v\n", spec.slug, err)
+			continue
+		}
+
+		if _, err := client.AccountDomain.Create().
+			SetID(uuid.New()).
+			SetDomain(spec.domain).
+			SetAccountID(acc.ID).
+			Save(ctx); err != nil {
+			log.Printf("[Seeder] Failed to seed domain %q: %v\n", spec.domain, err)
+		}
+
+		if err := manager.CreateTenantOwner(ctx, acc.ID.String(), spec.ownerEmail, spec.name, "admin", "12345678"); err != nil {
+			log.Printf("[Seeder] Failed to create owner for %q: %v\n", spec.slug, err)
+		}
+
+		for _, u := range spec.extraUsers {
+			if err := manager.CreateTenantUser(ctx, acc.ID.String(), u.email, u.name, u.username, "12345678", u.role); err != nil {
+				log.Printf("[Seeder] Failed to create user %q for %q: %v\n", u.email, spec.slug, err)
+			}
+		}
 	}
 
-	// Demot Account
-	const demotSlug = "demot"
-	demotAcc, err := client.Account.Create().
-		SetID(uuid.New()).
-		SetName("Demot").
-		SetEmail("demot@demot.com").
-		SetDocument("00.000.000/0001-01").
-		SetSlug(demotSlug).
-		SetAccountPlanID(plan.ID).
-		SetSubscriptionStatus("trial").
-		SetActive(true).
-		Save(ctx)
-	if err != nil {
-		log.Printf("[Seeder] Failed to seed demot account: %v\n", err)
-		return
-	}
-
-	if err := manager.CreateTenantSchema(ctx, demotAcc.ID.String()); err != nil {
-		log.Printf("[Seeder] Failed to provision demot tenant schema: %v\n", err)
-		return
-	}
-
-	if _, err := client.AccountDomain.Create().
-		SetID(uuid.New()).
-		SetDomain("demot.com").
-		SetAccountID(demotAcc.ID).
-		Save(ctx); err != nil {
-		log.Printf("[Seeder] Failed to seed demot account domain: %v\n", err)
-	}
-
-	if err := manager.CreateTenantOwner(ctx, demotAcc.ID.String(), "admin@demot.com", "Demot", "admin", "12345678"); err != nil {
-		log.Printf("[Seeder] Failed to create demot tenant owner: %v\n", err)
-	}
-	if err := manager.CreateTenantUser(ctx, demotAcc.ID.String(), "joao@gmail.com", "João Gmail", "joao.gmail", "12345678", "operations"); err != nil {
-		log.Printf("[Seeder] Failed to create demot gmail user: %v\n", err)
-	}
-	if err := manager.CreateTenantUser(ctx, demotAcc.ID.String(), "maria@outlook.com", "Maria Outlook", "maria.outlook", "12345678", "operations"); err != nil {
-		log.Printf("[Seeder] Failed to create demot outlook user: %v\n", err)
-	}
-
-	log.Println("[Seeder] Done! Admin: adm@adm.com / 12345678 | Tenant: admin@demo.com / 12345678 | Demot: admin@demot.com / 12345678 | Generic: joao@gmail.com, maria@outlook.com / 12345678")
+	log.Println("[Seeder] Done! Admin: adm@adm.com / 12345678 | Tenants: demo, demot, cafe-do-norte, torra-artesanal, clube-do-grao | Generic: joao@gmail.com, maria@outlook.com, carlos@gmail.com / 12345678")
 }
 
 // SeedTenant seeds a newly provisioned tenant schema with demo data.

@@ -60,18 +60,18 @@ It exposes two functions:
 | Entity | Credentials / Details |
 |---|---|
 | **SystemUser** (admin) | `adm@adm.com` / `12345678` |
-| **AccountPlan** | Name: `Demo` — free, up to 100 customers, 5 plans, 20 products |
-| **Account** | Name: `Demo`, slug: `demo`, email: `demo@demo.com` <br> Name: `Demot`, slug: `demot`, email: `demot@demot.com` |
-| **AccountDomain** | `demo.com` → `demo` <br> `demot.com` → `demot` |
+| **AccountPlan** | `Demo` (free, 100 customers, 5 plans, 20 products) <br> `Pro` (R$ 99,90, 1000 customers, 20 plans, 100 products) |
+| **Account** | `Demo` (`demo`), `Demot` (`demot`), `Café do Norte` (`cafe-do-norte`), `Torra Artesanal` (`torra-artesanal`), `Clube do Grão` (`clube-do-grao`) |
+| **AccountDomain** | `demo.com` → `demo`, `demot.com` → `demot`, `cafedonorte.com.br` → `cafe-do-norte`, `torraartesanal.com.br` → `torra-artesanal`, `clubedograo.com.br` → `clube-do-grao` |
 
-After the Account is created, `CreateTenantSchema` is called with the account's ID (`account_<id>`), which provisions the schemas and invokes `SeedTenant`.
+After each Account is created, `CreateTenantSchema` is called with the account's ID (`account_<id>`), which provisions the schemas and invokes `SeedTenant`.
 
-#### Tenant Schema (`SeedTenant`, slugs `demo` and `demot`)
+#### Tenant Schema (`SeedTenant`, all seeded tenants)
 
 | Entity | Details |
 |---|---|
-| **User** (tenant admin) | `admin@demo.com` / `12345678` (in `demo`) <br> `admin@demot.com` / `12345678` (in `demot`) |
-| **User** (generic email mock) | `joao@gmail.com` / `12345678` (operations, seeded in **both** `demo` and `demot` for multi-tenant lookup testing) <br> `maria@outlook.com` / `12345678` (operations, seeded in `demot`) |
+| **User** (tenant admin) | `admin@demo.com`, `admin@demot.com`, `admin@cafedonorte.com.br`, `admin@torraartesanal.com.br`, `admin@clubedograo.com.br` (password `12345678`) |
+| **User** (generic email mock) | `joao@gmail.com` / `12345678` (`demo`, `demot`, `cafe-do-norte`) <br> `maria@outlook.com` / `12345678` (`demot`, `torra-artesanal`) <br> `carlos@gmail.com` / `12345678` (`clube-do-grao`) |
 | **Products** | 10 fixed coffee products (e.g. Espresso, Cappuccino, Cold Brew…) |
 | **Plans** | 3 tiers: Básico (R$ 44,90), Intermediário (R$ 79,90), Avançado (R$ 129,90) |
 | **Customers** | 50 fake customers |
