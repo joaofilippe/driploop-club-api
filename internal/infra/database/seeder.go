@@ -111,9 +111,6 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 			subscriptionStatus: "trial",
 			planID:             demoPlan.ID,
 			ownerEmail:         "admin@demo.com",
-			extraUsers: []seedUserSpec{
-				{email: "joao@gmail.com", name: "João Gmail", username: "joao.gmail", role: "operations"},
-			},
 		},
 		{
 			name:               "Demot",
@@ -124,10 +121,15 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 			subscriptionStatus: "trial",
 			planID:             demoPlan.ID,
 			ownerEmail:         "admin@demot.com",
-			extraUsers: []seedUserSpec{
-				{email: "joao@gmail.com", name: "João Gmail", username: "joao.gmail", role: "operations"},
-				{email: "maria@outlook.com", name: "Maria Outlook", username: "maria.outlook", role: "operations"},
-			},
+		},
+		{
+			name:               "Demo Out",
+			email:              "demo-out@outlook.com",
+			document:           "00.000.000/0001-02",
+			slug:               "demo-out",
+			subscriptionStatus: "trial",
+			planID:             demoPlan.ID,
+			ownerEmail:         "demo@outlook.com",
 		},
 		{
 			name:               "Café do Norte",
@@ -138,9 +140,6 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 			subscriptionStatus: "active",
 			planID:             proPlan.ID,
 			ownerEmail:         "admin@cafedonorte.com.br",
-			extraUsers: []seedUserSpec{
-				{email: "joao@gmail.com", name: "João Gmail", username: "joao.gmail", role: "operations"},
-			},
 		},
 		{
 			name:               "Torra Artesanal",
@@ -151,9 +150,6 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 			subscriptionStatus: "active",
 			planID:             proPlan.ID,
 			ownerEmail:         "admin@torraartesanal.com.br",
-			extraUsers: []seedUserSpec{
-				{email: "maria@outlook.com", name: "Maria Outlook", username: "maria.outlook", role: "operations"},
-			},
 		},
 		{
 			name:               "Clube do Grão",
@@ -164,9 +160,6 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 			subscriptionStatus: "trial",
 			planID:             demoPlan.ID,
 			ownerEmail:         "admin@clubedograo.com.br",
-			extraUsers: []seedUserSpec{
-				{email: "carlos@gmail.com", name: "Carlos Gmail", username: "carlos.gmail", role: "operations"},
-			},
 		},
 	}
 
@@ -191,12 +184,14 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 			continue
 		}
 
-		if _, err := client.AccountDomain.Create().
-			SetID(uuid.New()).
-			SetDomain(spec.domain).
-			SetAccountID(acc.ID).
-			Save(ctx); err != nil {
-			log.Printf("[Seeder] Failed to seed domain %q: %v\n", spec.domain, err)
+		if spec.domain != "" {
+			if _, err := client.AccountDomain.Create().
+				SetID(uuid.New()).
+				SetDomain(spec.domain).
+				SetAccountID(acc.ID).
+				Save(ctx); err != nil {
+				log.Printf("[Seeder] Failed to seed domain %q: %v\n", spec.domain, err)
+			}
 		}
 
 		if err := manager.CreateTenantOwner(ctx, acc.ID.String(), spec.ownerEmail, spec.name, "admin", "12345678"); err != nil {
@@ -210,7 +205,7 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 		}
 	}
 
-	log.Println("[Seeder] Done! Admin: adm@adm.com / 12345678 | Tenants: demo, demot, cafe-do-norte, torra-artesanal, clube-do-grao | Generic: joao@gmail.com, maria@outlook.com, carlos@gmail.com / 12345678")
+	log.Println("[Seeder] Done! Admin: adm@adm.com / 12345678 | Tenants: demo, demot, demo-out (demo@outlook.com), cafe-do-norte, torra-artesanal, clube-do-grao")
 }
 
 // SeedTenant seeds a newly provisioned tenant schema with demo data.
