@@ -1,8 +1,8 @@
 package main
 
-// @title SubClub API
+// @title Drip Loop API
 // @version 1.0
-// @description Backend application for SubClub
+// @description Backend application for Drip Loop
 // @host localhost:8080
 // @BasePath /
 

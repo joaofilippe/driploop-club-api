@@ -10,8 +10,8 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/joaofilippe/subclub/ent/predicate"
-	"github.com/joaofilippe/subclub/ent/product"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/product"
 )
 
 // ProductUpdate is the builder for updating Product entities.

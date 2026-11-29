@@ -10,9 +10,9 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/customer"
-	"github.com/joaofilippe/subclub/ent/plan"
-	"github.com/joaofilippe/subclub/ent/subscription"
+	"github.com/joaofilippe/driploop-club-api/ent/customer"
+	"github.com/joaofilippe/driploop-club-api/ent/plan"
+	"github.com/joaofilippe/driploop-club-api/ent/subscription"
 )
 
 // Subscription is the model entity for the Subscription schema.

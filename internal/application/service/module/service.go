@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/module"
-	"github.com/joaofilippe/subclub/internal/domain/module/model"
-	"github.com/joaofilippe/subclub/internal/domain/module/usecase"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module/usecase"
 )
 
 type ModuleService struct {

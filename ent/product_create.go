@@ -11,7 +11,7 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/product"
+	"github.com/joaofilippe/driploop-club-api/ent/product"
 )
 
 // ProductCreate is the builder for creating a Product entity.

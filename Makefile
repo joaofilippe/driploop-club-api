@@ -5,8 +5,8 @@ GOBUILD=$(GOCMD) build
 GOCLEAN=$(GOCMD) clean
 GOTEST=$(GOCMD) test
 GOGET=$(GOCMD) get
-BINARY_NAME=bin/subclub
-MAIN_PATH=./cmd/subclub
+BINARY_NAME=bin/driploop
+MAIN_PATH=./cmd/driploop
 
 # Setup GOPATH and air binary
 AIR_BINARY=$(GOPATH)/bin/air
@@ -40,7 +40,7 @@ deps:
 	$(GOCMD) mod download
 
 swagger:
-	$(GOCMD) run github.com/swaggo/swag/cmd/swag@latest init -g cmd/subclub/main.go --parseDependency --parseInternal
+	$(GOCMD) run github.com/swaggo/swag/cmd/swag@latest init -g cmd/driploop/main.go --parseDependency --parseInternal
 
 help:
 	@echo "Usage: make [target]"

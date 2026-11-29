@@ -1,6 +1,6 @@
 # Arquitetura
 
-O SubClub adere ao padrão de **Clean Architecture** (Arquitetura Limpa), dividindo o sistema em camadas bem definidas que garantem o isolamento entre regras de negócio centralizadas e adaptadores externos (como bancos de dados e requisições HTTP):
+O Drip Loop adere ao padrão de **Clean Architecture** (Arquitetura Limpa), dividindo o sistema em camadas bem definidas que garantem o isolamento entre regras de negócio centralizadas e adaptadores externos (como bancos de dados e requisições HTTP):
 
 ```
 domain → application (service / repository / web) → infra

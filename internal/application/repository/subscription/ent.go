@@ -5,11 +5,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	entsub "github.com/joaofilippe/subclub/ent/subscription"
-	"github.com/joaofilippe/subclub/internal/domain/subscription"
-	"github.com/joaofilippe/subclub/internal/domain/subscription/model"
-	"github.com/joaofilippe/subclub/internal/infra/tenantctx"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entsub "github.com/joaofilippe/driploop-club-api/ent/subscription"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/subscription"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/subscription/model"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/tenantctx"
 )
 
 type SubscriptionEntRepository struct {

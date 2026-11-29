@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	userhandler "github.com/joaofilippe/subclub/internal/application/web/user"
-	"github.com/joaofilippe/subclub/internal/domain/user/model"
+	userhandler "github.com/joaofilippe/driploop-club-api/internal/application/web/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
 	"github.com/labstack/echo/v4"
 )
 

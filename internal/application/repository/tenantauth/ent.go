@@ -3,10 +3,10 @@ package repository
 import (
 	"context"
 
-	entuser "github.com/joaofilippe/subclub/ent/user"
-	authdomain "github.com/joaofilippe/subclub/internal/domain/auth"
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
-	"github.com/joaofilippe/subclub/internal/infra/database"
+	entuser "github.com/joaofilippe/driploop-club-api/ent/user"
+	authdomain "github.com/joaofilippe/driploop-club-api/internal/domain/auth"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/database"
 )
 
 type TenantAuthEntRepository struct {

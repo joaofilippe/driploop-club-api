@@ -1,4 +1,4 @@
-module github.com/joaofilippe/subclub
+module github.com/joaofilippe/driploop-club-api
 
 go 1.26.3
 

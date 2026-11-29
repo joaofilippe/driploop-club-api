@@ -1,15 +1,15 @@
 # Arquitetura Multi-tenant
 
-Este documento descreve como o SubClub isola os dados de cada tenant, como um novo tenant é provisionado e como o roteamento de contexto funciona em tempo de requisição.
+Este documento descreve como o Drip Loop isola os dados de cada tenant, como um novo tenant é provisionado e como o roteamento de contexto funciona em tempo de requisição.
 
 ---
 
 ## Modelo Conceitual
 
-O SubClub é uma plataforma B2B: empresas que operam clubes de assinatura são os **tenants** (chamados de `Account`). Cada Account possui seus próprios clientes, planos e produtos, completamente isolados dos demais.
+O Drip Loop é uma plataforma B2B: empresas que operam clubes de assinatura são os **tenants** (chamados de `Account`). Cada Account possui seus próprios clientes, planos e produtos, completamente isolados dos demais.
 
 ```
-SubClub (plataforma)
+Drip Loop (plataforma)
 ├── Account "café-do-norte"   ← tenant A
 │   ├── Customers
 │   ├── Plans
@@ -44,16 +44,16 @@ Com esse `search_path`, as queries do Ent lêem as tabelas tenant do schema isol
 
 ---
 
-## AccountPlan — Planos do SubClub para seus Tenants
+## AccountPlan — Planos do Drip Loop para seus Tenants
 
-`AccountPlan` é o plano de assinatura do SubClub contratado por cada Account (não confundir com os `Plan`s que cada tenant oferece aos seus próprios clientes). Ele define os limites operacionais da conta:
+`AccountPlan` é o plano de assinatura do Drip Loop contratado por cada Account (não confundir com os `Plan`s que cada tenant oferece aos seus próprios clientes). Ele define os limites operacionais da conta:
 
 | Campo | Descrição |
 |-------|-----------|
 | `max_customers` | Limite de clientes que o tenant pode cadastrar |
 | `max_plans` | Limite de planos que o tenant pode criar |
 | `max_products` | Limite de produtos que o tenant pode cadastrar |
-| `price` | Preço mensal cobrado pelo SubClub |
+| `price` | Preço mensal cobrado pelo Drip Loop |
 
 Uma `Account` referencia seu `AccountPlan` via `account_plan_id`. O campo é opcional para permitir contas em período de avaliação sem plano vinculado.
 

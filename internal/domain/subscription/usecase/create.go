@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/internal/domain/subscription"
-	"github.com/joaofilippe/subclub/internal/domain/subscription/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/subscription"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/subscription/model"
 )
 
 type CreateSubscriptionUseCase struct {

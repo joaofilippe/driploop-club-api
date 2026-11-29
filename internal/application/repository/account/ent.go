@@ -4,10 +4,10 @@ import (
 	"context"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	entaccount "github.com/joaofilippe/subclub/ent/account"
-	"github.com/joaofilippe/subclub/internal/domain/account"
-	"github.com/joaofilippe/subclub/internal/domain/account/model"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entaccount "github.com/joaofilippe/driploop-club-api/ent/account"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/account"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/account/model"
 )
 
 type AccountEntRepository struct {

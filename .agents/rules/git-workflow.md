@@ -33,11 +33,11 @@ Utilize `kebab-case` e nomes descritivos em **inglês**, seguindo os prefixos de
     - `chore(rules): adapt agent rules structure`
 - **Não fazer push nem abrir PR** sem que o usuário peça explicitamente.
 
-## 4. Pós-Commit e Sincronia com Documentação (SubClub)
+## 4. Pós-Commit e Sincronia com Documentação (Drip Loop)
 
 1. **Changelog para o Front-end**: Após cada commit, criar `docs/changes/<YYMMDDHHMM>-<branch-name>.md` (com o timestamp `YYMMDDHHMM` do momento da criação para ordenação cronológica) em estilo PR, cobrindo:
    - O que mudou e por quê;
    - Endpoints novos ou alterados (método, rota, payload, response);
    - Contratos quebrados, campos renomeados ou detalhes relevantes para o front-end (ou indicar explicitamente quando não houver impacto de API).
 2. **Verificar `docs/`**: Avaliar se algum documento em `docs/` (`design/`, `development/`, etc.) precisa ser atualizado para refletir a nova realidade. Se sim, incluir no mesmo commit ou em um commit imediatamente seguinte.
-3. **Atualizar Swagger e Postman**: Após qualquer mudança que afete endpoints, executar `make swagger` para regenerar o OpenAPI (`docs/swagger.json`, `docs/swagger.yaml`, `docs/docs.go`) e atualizar `docs/subclub.postman_collection.json`, incluindo ambos no mesmo commit da mudança.
+3. **Atualizar Swagger e Postman**: Após qualquer mudança que afete endpoints, executar `make swagger` para regenerar o OpenAPI (`docs/swagger.json`, `docs/swagger.yaml`, `docs/docs.go`) e atualizar `docs/driploop.postman_collection.json`, incluindo ambos no mesmo commit da mudança.

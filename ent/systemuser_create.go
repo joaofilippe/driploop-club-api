@@ -11,7 +11,7 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/systemuser"
+	"github.com/joaofilippe/driploop-club-api/ent/systemuser"
 )
 
 // SystemUserCreate is the builder for creating a SystemUser entity.

@@ -10,8 +10,8 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/account"
-	"github.com/joaofilippe/subclub/ent/accountplan"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
+	"github.com/joaofilippe/driploop-club-api/ent/accountplan"
 )
 
 // Account is the model entity for the Account schema.

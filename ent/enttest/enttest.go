@@ -5,12 +5,12 @@ package enttest
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/ent"
+	"github.com/joaofilippe/driploop-club-api/ent"
 	// required by schema hooks.
-	_ "github.com/joaofilippe/subclub/ent/runtime"
+	_ "github.com/joaofilippe/driploop-club-api/ent/runtime"
 
 	"entgo.io/ent/dialect/sql/schema"
-	"github.com/joaofilippe/subclub/ent/migrate"
+	"github.com/joaofilippe/driploop-club-api/ent/migrate"
 )
 
 type (

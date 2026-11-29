@@ -21,7 +21,7 @@ We use the [gofakeit](https://github.com/brianvoe/gofakeit) library to generate 
 | `faker.FakeProduct()` | `*productmodel.Product` | Random coffee-related name, code, and price. |
 | `faker.FakePlan()` | `*planmodel.Plan` | Random plan with calculated product value and discounts. |
 | `faker.FakeAccount()` | `*accountmodel.Account` | Random company name, email, document, and slug. |
-| `faker.FakeAccountPlan()` | `*accountplanmodel.AccountPlan` | Random SubClub subscription plan with limits. |
+| `faker.FakeAccountPlan()` | `*accountplanmodel.AccountPlan` | Random Drip Loop subscription plan with limits. |
 | `faker.FakeModule()` | `*modulemodel.Module` | Random module name. |
 | `faker.CoffeeProducts()` | `[]*productmodel.Product` | 10 fixed coffee products used for seeding. |
 | `faker.FixedPlans()` | `[]*planmodel.Plan` | 3 fixed subscription tiers (Básico, Intermediário, Avançado). |

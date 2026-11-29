@@ -5,8 +5,8 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	authdomain "github.com/joaofilippe/subclub/internal/domain/auth"
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
+	authdomain "github.com/joaofilippe/driploop-club-api/internal/domain/auth"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
 )
 
 type LoginByUsernameUseCase struct {

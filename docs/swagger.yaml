@@ -1,17 +1,30 @@
 basePath: /
 definitions:
-  github_com_joaofilippe_subclub_internal_domain_user_model.CreateUserInput:
+  github_com_joaofilippe_driploop-club-api_internal_application_web_common.ErrorDetail:
+    properties:
+      message:
+        type: string
+    type: object
+  github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.ErrorDetail'
+      message:
+        type: string
+    type: object
+  github_com_joaofilippe_driploop-club-api_internal_domain_user_model.CreateUserInput:
     properties:
       email:
         type: string
       password:
         type: string
       role:
-        $ref: '#/definitions/github_com_joaofilippe_subclub_internal_domain_user_model.UserRole'
+        $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserRole'
       type:
-        $ref: '#/definitions/github_com_joaofilippe_subclub_internal_domain_user_model.UserType'
+        $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserType'
     type: object
-  github_com_joaofilippe_subclub_internal_domain_user_model.UserRole:
+  github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserRole:
     enum:
     - admin
     - operations
@@ -19,7 +32,7 @@ definitions:
     x-enum-varnames:
     - UserRoleAdmin
     - UserRoleOperations
-  github_com_joaofilippe_subclub_internal_domain_user_model.UserType:
+  github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserType:
     enum:
     - individual
     - corporate
@@ -29,20 +42,7 @@ definitions:
     - UserTypeIndividual
     - UserTypeCorporate
     - UserTypeSystem
-  github_com_joaofilippe_subclub_internal_web_common.ErrorDetail:
-    properties:
-      message:
-        type: string
-    type: object
-  github_com_joaofilippe_subclub_internal_web_common.Response:
-    properties:
-      data: {}
-      error:
-        $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.ErrorDetail'
-      message:
-        type: string
-    type: object
-  internal_web_account.AccountDTO:
+  internal_application_web_account.AccountDTO:
     properties:
       accountPlanId:
         type: string
@@ -67,7 +67,7 @@ definitions:
       subscriptionStatus:
         type: string
     type: object
-  internal_web_account.AccountInputDTO:
+  internal_application_web_account.AccountInputDTO:
     properties:
       accountPlanId:
         type: string
@@ -80,7 +80,7 @@ definitions:
       slug:
         type: string
     type: object
-  internal_web_account.UpdateAccountInputDTO:
+  internal_application_web_account.UpdateAccountInputDTO:
     properties:
       accountPlanId:
         type: string
@@ -97,7 +97,7 @@ definitions:
       subscriptionStatus:
         type: string
     type: object
-  internal_web_accountplan.AccountPlanDTO:
+  internal_application_web_accountplan.AccountPlanDTO:
     properties:
       active:
         type: boolean
@@ -118,7 +118,7 @@ definitions:
       price:
         type: number
     type: object
-  internal_web_accountplan.AccountPlanInputDTO:
+  internal_application_web_accountplan.AccountPlanInputDTO:
     properties:
       active:
         type: boolean
@@ -135,31 +135,31 @@ definitions:
       price:
         type: number
     type: object
-  internal_web_auth.AccountInfoDTO:
+  internal_application_web_auth.AccountInfoDTO:
     properties:
       name:
         type: string
       slug:
         type: string
     type: object
-  internal_web_auth.LoginRequestDTO:
+  internal_application_web_auth.LoginRequestDTO:
     properties:
       email:
         type: string
       password:
         type: string
     type: object
-  internal_web_auth.LookupRequestDTO:
+  internal_application_web_auth.LookupRequestDTO:
     properties:
       email:
         type: string
     type: object
-  internal_web_auth.TokenResponseDTO:
+  internal_application_web_auth.TokenResponseDTO:
     properties:
       token:
         type: string
     type: object
-  internal_web_auth.UsernameLoginRequestDTO:
+  internal_application_web_auth.UsernameLoginRequestDTO:
     properties:
       account_slug:
         type: string
@@ -168,7 +168,7 @@ definitions:
       username:
         type: string
     type: object
-  internal_web_customer.AddressDTO:
+  internal_application_web_customer.AddressDTO:
     properties:
       city:
         type: string
@@ -185,12 +185,12 @@ definitions:
       zipCode:
         type: string
     type: object
-  internal_web_customer.CustomerDTO:
+  internal_application_web_customer.CustomerDTO:
     properties:
       active:
         type: boolean
       address:
-        $ref: '#/definitions/internal_web_customer.AddressDTO'
+        $ref: '#/definitions/internal_application_web_customer.AddressDTO'
       createdAt:
         type: string
       document:
@@ -204,12 +204,12 @@ definitions:
       phone:
         type: string
     type: object
-  internal_web_customer.CustomerInputDTO:
+  internal_application_web_customer.CustomerInputDTO:
     properties:
       active:
         type: boolean
       address:
-        $ref: '#/definitions/internal_web_customer.AddressDTO'
+        $ref: '#/definitions/internal_application_web_customer.AddressDTO'
       document:
         type: string
       email:
@@ -219,16 +219,16 @@ definitions:
       phone:
         type: string
     type: object
-  internal_web_customer.PaginatedCustomerResponse:
+  internal_application_web_customer.PaginatedCustomerResponse:
     properties:
       items:
         items:
-          $ref: '#/definitions/internal_web_customer.CustomerDTO'
+          $ref: '#/definitions/internal_application_web_customer.CustomerDTO'
         type: array
       totalCount:
         type: integer
     type: object
-  internal_web_module.ModuleDTO:
+  internal_application_web_module.ModuleDTO:
     properties:
       active:
         type: boolean
@@ -239,28 +239,28 @@ definitions:
       name:
         type: string
     type: object
-  internal_web_module.ModuleInputDTO:
+  internal_application_web_module.ModuleInputDTO:
     properties:
       name:
         type: string
     type: object
-  internal_web_module.UpdateModuleInputDTO:
+  internal_application_web_module.UpdateModuleInputDTO:
     properties:
       active:
         type: boolean
       name:
         type: string
     type: object
-  internal_web_plan.PaginatedPlanResponse:
+  internal_application_web_plan.PaginatedPlanResponse:
     properties:
       items:
         items:
-          $ref: '#/definitions/internal_web_plan.PlanDTO'
+          $ref: '#/definitions/internal_application_web_plan.PlanDTO'
         type: array
       totalCount:
         type: integer
     type: object
-  internal_web_plan.PlanDTO:
+  internal_application_web_plan.PlanDTO:
     properties:
       active:
         type: boolean
@@ -285,7 +285,7 @@ definitions:
       productValue:
         type: number
     type: object
-  internal_web_plan.PlanInputDTO:
+  internal_application_web_plan.PlanInputDTO:
     properties:
       active:
         type: boolean
@@ -306,16 +306,16 @@ definitions:
       productValue:
         type: number
     type: object
-  internal_web_product.PaginatedProductResponse:
+  internal_application_web_product.PaginatedProductResponse:
     properties:
       items:
         items:
-          $ref: '#/definitions/internal_web_product.ProductDTO'
+          $ref: '#/definitions/internal_application_web_product.ProductDTO'
         type: array
       totalCount:
         type: integer
     type: object
-  internal_web_product.ProductDTO:
+  internal_application_web_product.ProductDTO:
     properties:
       active:
         type: boolean
@@ -336,7 +336,7 @@ definitions:
       name:
         type: string
     type: object
-  internal_web_product.ProductInputDTO:
+  internal_application_web_product.ProductInputDTO:
     properties:
       active:
         type: boolean
@@ -353,16 +353,16 @@ definitions:
       name:
         type: string
     type: object
-  internal_web_subscription.PaginatedSubscriptionResponse:
+  internal_application_web_subscription.PaginatedSubscriptionResponse:
     properties:
       items:
         items:
-          $ref: '#/definitions/internal_web_subscription.SubscriptionDTO'
+          $ref: '#/definitions/internal_application_web_subscription.SubscriptionDTO'
         type: array
       totalCount:
         type: integer
     type: object
-  internal_web_subscription.SubscriptionDTO:
+  internal_application_web_subscription.SubscriptionDTO:
     properties:
       createdAt:
         type: string
@@ -389,7 +389,7 @@ definitions:
       status:
         type: string
     type: object
-  internal_web_subscription.SubscriptionInputDTO:
+  internal_application_web_subscription.SubscriptionInputDTO:
     properties:
       customerId:
         type: string
@@ -406,7 +406,7 @@ definitions:
       status:
         type: string
     type: object
-  internal_web_tenantuser.TenantUserDTO:
+  internal_application_web_tenantuser.TenantUserDTO:
     properties:
       createdAt:
         type: string
@@ -423,7 +423,7 @@ definitions:
       username:
         type: string
     type: object
-  internal_web_tenantuser.TenantUserInputDTO:
+  internal_application_web_tenantuser.TenantUserInputDTO:
     properties:
       email:
         type: string
@@ -436,7 +436,7 @@ definitions:
       username:
         type: string
     type: object
-  internal_web_tenantuser.UpdateTenantUserInputDTO:
+  internal_application_web_tenantuser.UpdateTenantUserInputDTO:
     properties:
       name:
         type: string
@@ -446,13 +446,13 @@ definitions:
 host: localhost:8080
 info:
   contact: {}
-  description: Backend application for SubClub
-  title: SubClub API
+  description: Backend application for Drip Loop
+  title: Drip Loop API
   version: "1.0"
 paths:
   /v1/account-plans:
     get:
-      description: Returns all active SubClub subscription plans
+      description: Returns all active Drip Loop subscription plans
       produces:
       - application/json
       responses:
@@ -460,31 +460,31 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
                   items:
-                    $ref: '#/definitions/internal_web_accountplan.AccountPlanDTO'
+                    $ref: '#/definitions/internal_application_web_accountplan.AccountPlanDTO'
                   type: array
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List account plans
       tags:
       - account-plans
     post:
       consumes:
       - application/json
-      description: Creates a new SubClub subscription plan
+      description: Creates a new Drip Loop subscription plan
       parameters:
       - description: Account plan data
         in: body
         name: plan
         required: true
         schema:
-          $ref: '#/definitions/internal_web_accountplan.AccountPlanInputDTO'
+          $ref: '#/definitions/internal_application_web_accountplan.AccountPlanInputDTO'
       produces:
       - application/json
       responses:
@@ -492,19 +492,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_accountplan.AccountPlanDTO'
+                  $ref: '#/definitions/internal_application_web_accountplan.AccountPlanDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create an account plan
       tags:
       - account-plans
@@ -523,16 +523,16 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete an account plan
       tags:
       - account-plans
     get:
-      description: Retrieves a SubClub subscription plan by UUID
+      description: Retrieves a Drip Loop subscription plan by UUID
       parameters:
       - description: Account Plan ID
         in: path
@@ -546,22 +546,22 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_accountplan.AccountPlanDTO'
+                  $ref: '#/definitions/internal_application_web_accountplan.AccountPlanDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get an account plan by ID
       tags:
       - account-plans
     put:
       consumes:
       - application/json
-      description: Updates an existing SubClub subscription plan
+      description: Updates an existing Drip Loop subscription plan
       parameters:
       - description: Account Plan ID
         in: path
@@ -573,7 +573,7 @@ paths:
         name: plan
         required: true
         schema:
-          $ref: '#/definitions/internal_web_accountplan.AccountPlanInputDTO'
+          $ref: '#/definitions/internal_application_web_accountplan.AccountPlanInputDTO'
       produces:
       - application/json
       responses:
@@ -581,23 +581,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_accountplan.AccountPlanDTO'
+                  $ref: '#/definitions/internal_application_web_accountplan.AccountPlanDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update an account plan
       tags:
       - account-plans
@@ -611,31 +611,31 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
                   items:
-                    $ref: '#/definitions/internal_web_account.AccountDTO'
+                    $ref: '#/definitions/internal_application_web_account.AccountDTO'
                   type: array
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List accounts
       tags:
       - accounts
     post:
       consumes:
       - application/json
-      description: Registers a new account (SubClub client)
+      description: Registers a new account (Drip Loop client)
       parameters:
       - description: Account data
         in: body
         name: account
         required: true
         schema:
-          $ref: '#/definitions/internal_web_account.AccountInputDTO'
+          $ref: '#/definitions/internal_application_web_account.AccountInputDTO'
       produces:
       - application/json
       responses:
@@ -643,19 +643,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_account.AccountDTO'
+                  $ref: '#/definitions/internal_application_web_account.AccountDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create an account
       tags:
       - accounts
@@ -674,11 +674,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete an account
       tags:
       - accounts
@@ -697,15 +697,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_account.AccountDTO'
+                  $ref: '#/definitions/internal_application_web_account.AccountDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get an account by ID
       tags:
       - accounts
@@ -724,7 +724,7 @@ paths:
         name: account
         required: true
         schema:
-          $ref: '#/definitions/internal_web_account.UpdateAccountInputDTO'
+          $ref: '#/definitions/internal_application_web_account.UpdateAccountInputDTO'
       produces:
       - application/json
       responses:
@@ -732,23 +732,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_account.AccountDTO'
+                  $ref: '#/definitions/internal_application_web_account.AccountDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update an account
       tags:
       - accounts
@@ -766,7 +766,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/internal_web_auth.LoginRequestDTO'
+          $ref: '#/definitions/internal_application_web_auth.LoginRequestDTO'
       produces:
       - application/json
       responses:
@@ -774,27 +774,27 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_auth.TokenResponseDTO'
+                  $ref: '#/definitions/internal_application_web_auth.TokenResponseDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "409":
           description: Conflict
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Authenticate by email
       tags:
       - auth
@@ -810,7 +810,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/internal_web_auth.UsernameLoginRequestDTO'
+          $ref: '#/definitions/internal_application_web_auth.UsernameLoginRequestDTO'
       produces:
       - application/json
       responses:
@@ -818,23 +818,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_auth.TokenResponseDTO'
+                  $ref: '#/definitions/internal_application_web_auth.TokenResponseDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "401":
           description: Unauthorized
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Authenticate by username and account slug
       tags:
       - auth
@@ -851,7 +851,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/internal_web_auth.LookupRequestDTO'
+          $ref: '#/definitions/internal_application_web_auth.LookupRequestDTO'
       produces:
       - application/json
       responses:
@@ -859,21 +859,21 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
                   items:
-                    $ref: '#/definitions/internal_web_auth.AccountInfoDTO'
+                    $ref: '#/definitions/internal_application_web_auth.AccountInfoDTO'
                   type: array
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Lookup accounts by email
       tags:
       - auth
@@ -904,15 +904,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_customer.PaginatedCustomerResponse'
+                  $ref: '#/definitions/internal_application_web_customer.PaginatedCustomerResponse'
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List customers
       tags:
       - customers
@@ -926,7 +926,7 @@ paths:
         name: customer
         required: true
         schema:
-          $ref: '#/definitions/internal_web_customer.CustomerInputDTO'
+          $ref: '#/definitions/internal_application_web_customer.CustomerInputDTO'
       produces:
       - application/json
       responses:
@@ -934,19 +934,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_customer.CustomerDTO'
+                  $ref: '#/definitions/internal_application_web_customer.CustomerDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create a customer
       tags:
       - customers
@@ -965,11 +965,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete a customer
       tags:
       - customers
@@ -988,15 +988,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_customer.CustomerDTO'
+                  $ref: '#/definitions/internal_application_web_customer.CustomerDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get a customer by ID
       tags:
       - customers
@@ -1015,7 +1015,7 @@ paths:
         name: customer
         required: true
         schema:
-          $ref: '#/definitions/internal_web_customer.CustomerInputDTO'
+          $ref: '#/definitions/internal_application_web_customer.CustomerInputDTO'
       produces:
       - application/json
       responses:
@@ -1023,23 +1023,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_customer.CustomerDTO'
+                  $ref: '#/definitions/internal_application_web_customer.CustomerDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update a customer
       tags:
       - customers
@@ -1053,17 +1053,17 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
                   items:
-                    $ref: '#/definitions/internal_web_module.ModuleDTO'
+                    $ref: '#/definitions/internal_application_web_module.ModuleDTO'
                   type: array
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List modules
       tags:
       - modules
@@ -1077,7 +1077,7 @@ paths:
         name: module
         required: true
         schema:
-          $ref: '#/definitions/internal_web_module.ModuleInputDTO'
+          $ref: '#/definitions/internal_application_web_module.ModuleInputDTO'
       produces:
       - application/json
       responses:
@@ -1085,19 +1085,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_module.ModuleDTO'
+                  $ref: '#/definitions/internal_application_web_module.ModuleDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create a module
       tags:
       - modules
@@ -1116,11 +1116,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete a module
       tags:
       - modules
@@ -1139,15 +1139,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_module.ModuleDTO'
+                  $ref: '#/definitions/internal_application_web_module.ModuleDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get a module by ID
       tags:
       - modules
@@ -1166,7 +1166,7 @@ paths:
         name: module
         required: true
         schema:
-          $ref: '#/definitions/internal_web_module.UpdateModuleInputDTO'
+          $ref: '#/definitions/internal_application_web_module.UpdateModuleInputDTO'
       produces:
       - application/json
       responses:
@@ -1174,23 +1174,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_module.ModuleDTO'
+                  $ref: '#/definitions/internal_application_web_module.ModuleDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update a module
       tags:
       - modules
@@ -1221,15 +1221,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_plan.PaginatedPlanResponse'
+                  $ref: '#/definitions/internal_application_web_plan.PaginatedPlanResponse'
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List plans
       tags:
       - plans
@@ -1243,7 +1243,7 @@ paths:
         name: plan
         required: true
         schema:
-          $ref: '#/definitions/internal_web_plan.PlanInputDTO'
+          $ref: '#/definitions/internal_application_web_plan.PlanInputDTO'
       produces:
       - application/json
       responses:
@@ -1251,19 +1251,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_plan.PlanDTO'
+                  $ref: '#/definitions/internal_application_web_plan.PlanDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create a plan
       tags:
       - plans
@@ -1282,11 +1282,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete a plan
       tags:
       - plans
@@ -1305,15 +1305,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_plan.PlanDTO'
+                  $ref: '#/definitions/internal_application_web_plan.PlanDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get a plan by ID
       tags:
       - plans
@@ -1332,7 +1332,7 @@ paths:
         name: plan
         required: true
         schema:
-          $ref: '#/definitions/internal_web_plan.PlanInputDTO'
+          $ref: '#/definitions/internal_application_web_plan.PlanInputDTO'
       produces:
       - application/json
       responses:
@@ -1340,23 +1340,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_plan.PlanDTO'
+                  $ref: '#/definitions/internal_application_web_plan.PlanDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update a plan
       tags:
       - plans
@@ -1391,15 +1391,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_product.PaginatedProductResponse'
+                  $ref: '#/definitions/internal_application_web_product.PaginatedProductResponse'
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List products
       tags:
       - products
@@ -1413,7 +1413,7 @@ paths:
         name: product
         required: true
         schema:
-          $ref: '#/definitions/internal_web_product.ProductInputDTO'
+          $ref: '#/definitions/internal_application_web_product.ProductInputDTO'
       produces:
       - application/json
       responses:
@@ -1421,19 +1421,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_product.ProductDTO'
+                  $ref: '#/definitions/internal_application_web_product.ProductDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create a product
       tags:
       - products
@@ -1452,11 +1452,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete a product
       tags:
       - products
@@ -1475,15 +1475,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_product.ProductDTO'
+                  $ref: '#/definitions/internal_application_web_product.ProductDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get a product by ID
       tags:
       - products
@@ -1502,7 +1502,7 @@ paths:
         name: product
         required: true
         schema:
-          $ref: '#/definitions/internal_web_product.ProductInputDTO'
+          $ref: '#/definitions/internal_application_web_product.ProductInputDTO'
       produces:
       - application/json
       responses:
@@ -1510,23 +1510,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_product.ProductDTO'
+                  $ref: '#/definitions/internal_application_web_product.ProductDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update a product
       tags:
       - products
@@ -1557,15 +1557,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_subscription.PaginatedSubscriptionResponse'
+                  $ref: '#/definitions/internal_application_web_subscription.PaginatedSubscriptionResponse'
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List subscriptions
       tags:
       - subscriptions
@@ -1579,7 +1579,7 @@ paths:
         name: subscription
         required: true
         schema:
-          $ref: '#/definitions/internal_web_subscription.SubscriptionInputDTO'
+          $ref: '#/definitions/internal_application_web_subscription.SubscriptionInputDTO'
       produces:
       - application/json
       responses:
@@ -1587,19 +1587,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_subscription.SubscriptionDTO'
+                  $ref: '#/definitions/internal_application_web_subscription.SubscriptionDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create a subscription
       tags:
       - subscriptions
@@ -1618,11 +1618,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete a subscription
       tags:
       - subscriptions
@@ -1641,15 +1641,15 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_subscription.SubscriptionDTO'
+                  $ref: '#/definitions/internal_application_web_subscription.SubscriptionDTO'
               type: object
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get a subscription by ID
       tags:
       - subscriptions
@@ -1668,7 +1668,7 @@ paths:
         name: subscription
         required: true
         schema:
-          $ref: '#/definitions/internal_web_subscription.SubscriptionInputDTO'
+          $ref: '#/definitions/internal_application_web_subscription.SubscriptionInputDTO'
       produces:
       - application/json
       responses:
@@ -1676,23 +1676,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_subscription.SubscriptionDTO'
+                  $ref: '#/definitions/internal_application_web_subscription.SubscriptionDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update a subscription
       tags:
       - subscriptions
@@ -1707,7 +1707,7 @@ paths:
         name: user
         required: true
         schema:
-          $ref: '#/definitions/github_com_joaofilippe_subclub_internal_domain_user_model.CreateUserInput'
+          $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_domain_user_model.CreateUserInput'
       produces:
       - application/json
       responses:
@@ -1742,21 +1742,21 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
                   items:
-                    $ref: '#/definitions/internal_web_tenantuser.TenantUserDTO'
+                    $ref: '#/definitions/internal_application_web_tenantuser.TenantUserDTO'
                   type: array
               type: object
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: List tenant users
       tags:
       - users
@@ -1771,7 +1771,7 @@ paths:
         name: user
         required: true
         schema:
-          $ref: '#/definitions/internal_web_tenantuser.TenantUserInputDTO'
+          $ref: '#/definitions/internal_application_web_tenantuser.TenantUserInputDTO'
       produces:
       - application/json
       responses:
@@ -1779,23 +1779,23 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_tenantuser.TenantUserDTO'
+                  $ref: '#/definitions/internal_application_web_tenantuser.TenantUserDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Create a tenant user
       tags:
       - users
@@ -1814,15 +1814,15 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Delete a tenant user
       tags:
       - users
@@ -1841,19 +1841,19 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_tenantuser.TenantUserDTO'
+                  $ref: '#/definitions/internal_application_web_tenantuser.TenantUserDTO'
               type: object
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Get a tenant user
       tags:
       - users
@@ -1873,7 +1873,7 @@ paths:
         name: user
         required: true
         schema:
-          $ref: '#/definitions/internal_web_tenantuser.UpdateTenantUserInputDTO'
+          $ref: '#/definitions/internal_application_web_tenantuser.UpdateTenantUserInputDTO'
       produces:
       - application/json
       responses:
@@ -1881,27 +1881,27 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            - $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/internal_web_tenantuser.TenantUserDTO'
+                  $ref: '#/definitions/internal_application_web_tenantuser.TenantUserDTO'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "403":
           description: Forbidden
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response'
+            $ref: '#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response'
       summary: Update a tenant user
       tags:
       - users

@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
-	domain "github.com/joaofilippe/subclub/internal/domain/customer"
-	"github.com/joaofilippe/subclub/internal/domain/customer/model"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
+	domain "github.com/joaofilippe/driploop-club-api/internal/domain/customer"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/customer/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
 )
 
 type CustomerHandler struct {

@@ -3,8 +3,8 @@ package usecase
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/accountplan"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/model"
 )
 
 type ListAccountPlansUseCase struct {

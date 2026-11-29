@@ -3,17 +3,17 @@ package server_test
 import (
 	"testing"
 
-	"github.com/joaofilippe/subclub/internal/application"
-	accountsvc "github.com/joaofilippe/subclub/internal/application/service/account"
-	accountplansvc "github.com/joaofilippe/subclub/internal/application/service/accountplan"
-	authsvc "github.com/joaofilippe/subclub/internal/application/service/auth"
-	customersvc "github.com/joaofilippe/subclub/internal/application/service/customer"
-	plansvc "github.com/joaofilippe/subclub/internal/application/service/plan"
-	productsvc "github.com/joaofilippe/subclub/internal/application/service/product"
-	subsvc "github.com/joaofilippe/subclub/internal/application/service/subscription"
-	usersvc "github.com/joaofilippe/subclub/internal/application/service/user"
-	"github.com/joaofilippe/subclub/internal/infra/server"
-	"github.com/joaofilippe/subclub/internal/application/web"
+	"github.com/joaofilippe/driploop-club-api/internal/application"
+	accountsvc "github.com/joaofilippe/driploop-club-api/internal/application/service/account"
+	accountplansvc "github.com/joaofilippe/driploop-club-api/internal/application/service/accountplan"
+	authsvc "github.com/joaofilippe/driploop-club-api/internal/application/service/auth"
+	customersvc "github.com/joaofilippe/driploop-club-api/internal/application/service/customer"
+	plansvc "github.com/joaofilippe/driploop-club-api/internal/application/service/plan"
+	productsvc "github.com/joaofilippe/driploop-club-api/internal/application/service/product"
+	subsvc "github.com/joaofilippe/driploop-club-api/internal/application/service/subscription"
+	usersvc "github.com/joaofilippe/driploop-club-api/internal/application/service/user"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/server"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web"
 )
 
 func stubApp() *application.Application {

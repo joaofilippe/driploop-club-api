@@ -4,12 +4,12 @@ import (
 	"context"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	"github.com/joaofilippe/subclub/ent/customer"
-	"github.com/joaofilippe/subclub/ent/schema"
-	customerdomain "github.com/joaofilippe/subclub/internal/domain/customer"
-	"github.com/joaofilippe/subclub/internal/domain/customer/model"
-	"github.com/joaofilippe/subclub/internal/infra/tenantctx"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	"github.com/joaofilippe/driploop-club-api/ent/customer"
+	"github.com/joaofilippe/driploop-club-api/ent/schema"
+	customerdomain "github.com/joaofilippe/driploop-club-api/internal/domain/customer"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/customer/model"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/tenantctx"
 )
 
 type CustomerEntRepository struct {

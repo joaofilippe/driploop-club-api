@@ -7,11 +7,11 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/joaofilippe/subclub/internal/domain/account"
-	"github.com/joaofilippe/subclub/internal/domain/accountdomain"
-	authdomain "github.com/joaofilippe/subclub/internal/domain/auth"
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
-	"github.com/joaofilippe/subclub/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/account"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountdomain"
+	authdomain "github.com/joaofilippe/driploop-club-api/internal/domain/auth"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user"
 )
 
 type LoginUseCase struct {

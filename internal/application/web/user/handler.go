@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/labstack/echo/v4"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
-	domain "github.com/joaofilippe/subclub/internal/domain/user"
-	"github.com/joaofilippe/subclub/internal/domain/user/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
+	domain "github.com/joaofilippe/driploop-club-api/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
 )
 
 type UserHandler struct {

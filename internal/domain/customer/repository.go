@@ -3,7 +3,7 @@ package customer
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/customer/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/customer/model"
 )
 
 type Repository interface {

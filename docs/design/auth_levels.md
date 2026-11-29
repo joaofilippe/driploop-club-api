@@ -1,6 +1,6 @@
 # Arquitetura de Usuários (Types vs Roles)
 
-Este documento descreve as definições e a lógica por trás da estrutura de usuários no SubClub.
+Este documento descreve as definições e a lógica por trás da estrutura de usuários no Drip Loop.
 
 ## Racional da Separação
 

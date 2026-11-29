@@ -5,10 +5,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	entsystemuser "github.com/joaofilippe/subclub/ent/systemuser"
-	"github.com/joaofilippe/subclub/internal/domain/user"
-	"github.com/joaofilippe/subclub/internal/domain/user/model"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entsystemuser "github.com/joaofilippe/driploop-club-api/ent/systemuser"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
 )
 
 type userEntRepository struct {

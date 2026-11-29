@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/tenantuser"
-	"github.com/joaofilippe/subclub/internal/domain/tenantuser/model"
-	"github.com/joaofilippe/subclub/internal/domain/tenantuser/usecase"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser/usecase"
 )
 
 type TenantUserService struct {

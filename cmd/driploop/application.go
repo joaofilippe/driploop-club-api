@@ -4,17 +4,17 @@ import (
 	"context"
 	"log"
 
-	"github.com/joaofilippe/subclub/internal/application"
-	"github.com/joaofilippe/subclub/internal/config"
-	"github.com/joaofilippe/subclub/internal/infra/database"
-	"github.com/joaofilippe/subclub/internal/infra/server"
-	"github.com/joaofilippe/subclub/internal/application/web"
+	"github.com/joaofilippe/driploop-club-api/internal/application"
+	"github.com/joaofilippe/driploop-club-api/internal/config"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/database"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/server"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web"
 	"github.com/spf13/cobra"
 )
 
 var applicationCmd = &cobra.Command{
 	Use:   "application",
-	Short: "Start the SubClub application",
+	Short: "Start the Drip Loop application",
 	Run: func(cmd *cobra.Command, args []string) {
 		startApplication()
 	},

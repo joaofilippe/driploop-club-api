@@ -10,7 +10,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/systemuser"
+	"github.com/joaofilippe/driploop-club-api/ent/systemuser"
 )
 
 // SystemUser is the model entity for the SystemUser schema.

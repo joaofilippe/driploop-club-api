@@ -6,9 +6,9 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
-	domain "github.com/joaofilippe/subclub/internal/domain/accountplan"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan/model"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
+	domain "github.com/joaofilippe/driploop-club-api/internal/domain/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
 )
 
 type AccountPlanHandler struct {
@@ -21,7 +21,7 @@ func NewAccountPlanHandler(service domain.Service) *AccountPlanHandler {
 
 // Create godoc
 // @Summary      Create an account plan
-// @Description  Creates a new SubClub subscription plan
+// @Description  Creates a new Drip Loop subscription plan
 // @Tags         account-plans
 // @Accept       json
 // @Produce      json
@@ -52,7 +52,7 @@ func (h *AccountPlanHandler) Create(c echo.Context) error {
 
 // Get godoc
 // @Summary      Get an account plan by ID
-// @Description  Retrieves a SubClub subscription plan by UUID
+// @Description  Retrieves a Drip Loop subscription plan by UUID
 // @Tags         account-plans
 // @Produce      json
 // @Param        id   path      string  true  "Account Plan ID"
@@ -69,7 +69,7 @@ func (h *AccountPlanHandler) Get(c echo.Context) error {
 
 // Update godoc
 // @Summary      Update an account plan
-// @Description  Updates an existing SubClub subscription plan
+// @Description  Updates an existing Drip Loop subscription plan
 // @Tags         account-plans
 // @Accept       json
 // @Produce      json
@@ -123,7 +123,7 @@ func (h *AccountPlanHandler) Delete(c echo.Context) error {
 
 // List godoc
 // @Summary      List account plans
-// @Description  Returns all active SubClub subscription plans
+// @Description  Returns all active Drip Loop subscription plans
 // @Tags         account-plans
 // @Produce      json
 // @Success      200  {object}  common.Response{data=[]AccountPlanDTO}

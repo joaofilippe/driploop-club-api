@@ -1,17 +1,17 @@
 package web
 
 import (
-	"github.com/joaofilippe/subclub/internal/application"
-	authhandler "github.com/joaofilippe/subclub/internal/application/web/auth"
-	"github.com/joaofilippe/subclub/internal/application/web/account"
-	"github.com/joaofilippe/subclub/internal/application/web/accountplan"
-	"github.com/joaofilippe/subclub/internal/application/web/customer"
-	"github.com/joaofilippe/subclub/internal/application/web/module"
-	"github.com/joaofilippe/subclub/internal/application/web/plan"
-	"github.com/joaofilippe/subclub/internal/application/web/product"
-	"github.com/joaofilippe/subclub/internal/application/web/subscription"
-	tenantuserweb "github.com/joaofilippe/subclub/internal/application/web/tenantuser"
-	userhandler "github.com/joaofilippe/subclub/internal/application/web/user"
+	"github.com/joaofilippe/driploop-club-api/internal/application"
+	authhandler "github.com/joaofilippe/driploop-club-api/internal/application/web/auth"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/account"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/customer"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/module"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/plan"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/product"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/subscription"
+	tenantuserweb "github.com/joaofilippe/driploop-club-api/internal/application/web/tenantuser"
+	userhandler "github.com/joaofilippe/driploop-club-api/internal/application/web/user"
 )
 
 type Handlers struct {

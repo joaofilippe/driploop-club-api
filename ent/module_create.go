@@ -11,8 +11,8 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/accountplan"
-	"github.com/joaofilippe/subclub/ent/module"
+	"github.com/joaofilippe/driploop-club-api/ent/accountplan"
+	"github.com/joaofilippe/driploop-club-api/ent/module"
 )
 
 // ModuleCreate is the builder for creating a Module entity.

@@ -12,10 +12,10 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/account"
-	"github.com/joaofilippe/subclub/ent/accountdomain"
-	"github.com/joaofilippe/subclub/ent/accountplan"
-	"github.com/joaofilippe/subclub/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
+	"github.com/joaofilippe/driploop-club-api/ent/accountdomain"
+	"github.com/joaofilippe/driploop-club-api/ent/accountplan"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
 )
 
 // AccountUpdate is the builder for updating Account entities.

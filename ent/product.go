@@ -10,7 +10,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/product"
+	"github.com/joaofilippe/driploop-club-api/ent/product"
 )
 
 // Product is the model entity for the Product schema.

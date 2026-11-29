@@ -6,9 +6,9 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/joaofilippe/subclub/internal/domain/user"
-	"github.com/joaofilippe/subclub/internal/domain/user/model"
-	"github.com/joaofilippe/subclub/internal/domain/user/usecase"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/usecase"
 )
 
 type UserService struct {

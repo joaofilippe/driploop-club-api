@@ -8,8 +8,8 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/joaofilippe/subclub/ent/account"
-	"github.com/joaofilippe/subclub/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
 )
 
 // AccountDelete is the builder for deleting a Account entity.

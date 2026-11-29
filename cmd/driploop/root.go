@@ -7,9 +7,9 @@ import (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "subclub",
-	Short: "SubClub CLI",
-	Long:  `SubClub is a subscription management application.`,
+	Use:   "driploop",
+	Short: "Drip Loop CLI",
+	Long:  `Drip Loop is a subscription management application.`,
 }
 
 func Execute() {

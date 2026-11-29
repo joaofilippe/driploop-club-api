@@ -5,14 +5,14 @@ import (
 
 	"github.com/brianvoe/gofakeit/v7"
 	"github.com/google/uuid"
-	accountmodel "github.com/joaofilippe/subclub/internal/domain/account/model"
-	accountplanmodel "github.com/joaofilippe/subclub/internal/domain/accountplan/model"
-	customermodel "github.com/joaofilippe/subclub/internal/domain/customer/model"
-	modulemodel "github.com/joaofilippe/subclub/internal/domain/module/model"
-	planmodel "github.com/joaofilippe/subclub/internal/domain/plan/model"
-	productmodel "github.com/joaofilippe/subclub/internal/domain/product/model"
-	tenantuserdomain "github.com/joaofilippe/subclub/internal/domain/tenantuser/model"
-	usermodel "github.com/joaofilippe/subclub/internal/domain/user/model"
+	accountmodel "github.com/joaofilippe/driploop-club-api/internal/domain/account/model"
+	accountplanmodel "github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/model"
+	customermodel "github.com/joaofilippe/driploop-club-api/internal/domain/customer/model"
+	modulemodel "github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
+	planmodel "github.com/joaofilippe/driploop-club-api/internal/domain/plan/model"
+	productmodel "github.com/joaofilippe/driploop-club-api/internal/domain/product/model"
+	tenantuserdomain "github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser/model"
+	usermodel "github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
 )
 
 // FakeModule generates a fake module model

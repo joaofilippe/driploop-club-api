@@ -3,7 +3,7 @@ package tenantctx
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/ent"
+	"github.com/joaofilippe/driploop-club-api/ent"
 )
 
 type contextKey string

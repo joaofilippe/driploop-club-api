@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/joaofilippe/subclub/ent"
+	"github.com/joaofilippe/driploop-club-api/ent"
 )
 
 // The AccountFunc type is an adapter to allow the use of ordinary

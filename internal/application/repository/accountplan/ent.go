@@ -4,11 +4,11 @@ import (
 	"context"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	entaccountplan "github.com/joaofilippe/subclub/ent/accountplan"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan/model"
-	modulemodel "github.com/joaofilippe/subclub/internal/domain/module/model"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entaccountplan "github.com/joaofilippe/driploop-club-api/ent/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/model"
+	modulemodel "github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
 )
 
 type AccountPlanEntRepository struct {

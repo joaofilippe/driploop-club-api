@@ -10,7 +10,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/module"
+	"github.com/joaofilippe/driploop-club-api/ent/module"
 )
 
 // Module is the model entity for the Module schema.

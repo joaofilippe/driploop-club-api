@@ -17,7 +17,7 @@ const docTemplate = `{
     "paths": {
         "/v1/account-plans": {
             "get": {
-                "description": "Returns all active SubClub subscription plans",
+                "description": "Returns all active Drip Loop subscription plans",
                 "produces": [
                     "application/json"
                 ],
@@ -31,7 +31,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -39,7 +39,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/internal_web_accountplan.AccountPlanDTO"
+                                                "$ref": "#/definitions/internal_application_web_accountplan.AccountPlanDTO"
                                             }
                                         }
                                     }
@@ -50,13 +50,13 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
             },
             "post": {
-                "description": "Creates a new SubClub subscription plan",
+                "description": "Creates a new Drip Loop subscription plan",
                 "consumes": [
                     "application/json"
                 ],
@@ -74,7 +74,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_accountplan.AccountPlanInputDTO"
+                            "$ref": "#/definitions/internal_application_web_accountplan.AccountPlanInputDTO"
                         }
                     }
                 ],
@@ -84,13 +84,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_accountplan.AccountPlanDTO"
+                                            "$ref": "#/definitions/internal_application_web_accountplan.AccountPlanDTO"
                                         }
                                     }
                                 }
@@ -100,13 +100,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -114,7 +114,7 @@ const docTemplate = `{
         },
         "/v1/account-plans/{id}": {
             "get": {
-                "description": "Retrieves a SubClub subscription plan by UUID",
+                "description": "Retrieves a Drip Loop subscription plan by UUID",
                 "produces": [
                     "application/json"
                 ],
@@ -137,13 +137,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_accountplan.AccountPlanDTO"
+                                            "$ref": "#/definitions/internal_application_web_accountplan.AccountPlanDTO"
                                         }
                                     }
                                 }
@@ -153,13 +153,13 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
             },
             "put": {
-                "description": "Updates an existing SubClub subscription plan",
+                "description": "Updates an existing Drip Loop subscription plan",
                 "consumes": [
                     "application/json"
                 ],
@@ -184,7 +184,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_accountplan.AccountPlanInputDTO"
+                            "$ref": "#/definitions/internal_application_web_accountplan.AccountPlanInputDTO"
                         }
                     }
                 ],
@@ -194,13 +194,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_accountplan.AccountPlanDTO"
+                                            "$ref": "#/definitions/internal_application_web_accountplan.AccountPlanDTO"
                                         }
                                     }
                                 }
@@ -210,19 +210,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -249,13 +249,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -277,7 +277,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -285,7 +285,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/internal_web_account.AccountDTO"
+                                                "$ref": "#/definitions/internal_application_web_account.AccountDTO"
                                             }
                                         }
                                     }
@@ -296,13 +296,13 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
             },
             "post": {
-                "description": "Registers a new account (SubClub client)",
+                "description": "Registers a new account (Drip Loop client)",
                 "consumes": [
                     "application/json"
                 ],
@@ -320,7 +320,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_account.AccountInputDTO"
+                            "$ref": "#/definitions/internal_application_web_account.AccountInputDTO"
                         }
                     }
                 ],
@@ -330,13 +330,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_account.AccountDTO"
+                                            "$ref": "#/definitions/internal_application_web_account.AccountDTO"
                                         }
                                     }
                                 }
@@ -346,13 +346,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -383,13 +383,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_account.AccountDTO"
+                                            "$ref": "#/definitions/internal_application_web_account.AccountDTO"
                                         }
                                     }
                                 }
@@ -399,7 +399,7 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -430,7 +430,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_account.UpdateAccountInputDTO"
+                            "$ref": "#/definitions/internal_application_web_account.UpdateAccountInputDTO"
                         }
                     }
                 ],
@@ -440,13 +440,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_account.AccountDTO"
+                                            "$ref": "#/definitions/internal_application_web_account.AccountDTO"
                                         }
                                     }
                                 }
@@ -456,19 +456,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -495,13 +495,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -527,7 +527,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_auth.LoginRequestDTO"
+                            "$ref": "#/definitions/internal_application_web_auth.LoginRequestDTO"
                         }
                     }
                 ],
@@ -537,13 +537,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_auth.TokenResponseDTO"
+                                            "$ref": "#/definitions/internal_application_web_auth.TokenResponseDTO"
                                         }
                                     }
                                 }
@@ -553,25 +553,25 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -597,7 +597,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_auth.UsernameLoginRequestDTO"
+                            "$ref": "#/definitions/internal_application_web_auth.UsernameLoginRequestDTO"
                         }
                     }
                 ],
@@ -607,13 +607,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_auth.TokenResponseDTO"
+                                            "$ref": "#/definitions/internal_application_web_auth.TokenResponseDTO"
                                         }
                                     }
                                 }
@@ -623,19 +623,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -661,7 +661,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_auth.LookupRequestDTO"
+                            "$ref": "#/definitions/internal_application_web_auth.LookupRequestDTO"
                         }
                     }
                 ],
@@ -671,7 +671,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -679,7 +679,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/internal_web_auth.AccountInfoDTO"
+                                                "$ref": "#/definitions/internal_application_web_auth.AccountInfoDTO"
                                             }
                                         }
                                     }
@@ -690,13 +690,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -744,13 +744,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_customer.PaginatedCustomerResponse"
+                                            "$ref": "#/definitions/internal_application_web_customer.PaginatedCustomerResponse"
                                         }
                                     }
                                 }
@@ -760,7 +760,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -784,7 +784,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_customer.CustomerInputDTO"
+                            "$ref": "#/definitions/internal_application_web_customer.CustomerInputDTO"
                         }
                     }
                 ],
@@ -794,13 +794,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_customer.CustomerDTO"
+                                            "$ref": "#/definitions/internal_application_web_customer.CustomerDTO"
                                         }
                                     }
                                 }
@@ -810,13 +810,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -847,13 +847,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_customer.CustomerDTO"
+                                            "$ref": "#/definitions/internal_application_web_customer.CustomerDTO"
                                         }
                                     }
                                 }
@@ -863,7 +863,7 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -894,7 +894,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_customer.CustomerInputDTO"
+                            "$ref": "#/definitions/internal_application_web_customer.CustomerInputDTO"
                         }
                     }
                 ],
@@ -904,13 +904,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_customer.CustomerDTO"
+                                            "$ref": "#/definitions/internal_application_web_customer.CustomerDTO"
                                         }
                                     }
                                 }
@@ -920,19 +920,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -959,13 +959,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -987,7 +987,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -995,7 +995,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/internal_web_module.ModuleDTO"
+                                                "$ref": "#/definitions/internal_application_web_module.ModuleDTO"
                                             }
                                         }
                                     }
@@ -1006,7 +1006,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1030,7 +1030,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_module.ModuleInputDTO"
+                            "$ref": "#/definitions/internal_application_web_module.ModuleInputDTO"
                         }
                     }
                 ],
@@ -1040,13 +1040,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_module.ModuleDTO"
+                                            "$ref": "#/definitions/internal_application_web_module.ModuleDTO"
                                         }
                                     }
                                 }
@@ -1056,13 +1056,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1093,13 +1093,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_module.ModuleDTO"
+                                            "$ref": "#/definitions/internal_application_web_module.ModuleDTO"
                                         }
                                     }
                                 }
@@ -1109,7 +1109,7 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1140,7 +1140,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_module.UpdateModuleInputDTO"
+                            "$ref": "#/definitions/internal_application_web_module.UpdateModuleInputDTO"
                         }
                     }
                 ],
@@ -1150,13 +1150,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_module.ModuleDTO"
+                                            "$ref": "#/definitions/internal_application_web_module.ModuleDTO"
                                         }
                                     }
                                 }
@@ -1166,19 +1166,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1205,13 +1205,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1259,13 +1259,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_plan.PaginatedPlanResponse"
+                                            "$ref": "#/definitions/internal_application_web_plan.PaginatedPlanResponse"
                                         }
                                     }
                                 }
@@ -1275,7 +1275,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1299,7 +1299,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_plan.PlanInputDTO"
+                            "$ref": "#/definitions/internal_application_web_plan.PlanInputDTO"
                         }
                     }
                 ],
@@ -1309,13 +1309,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_plan.PlanDTO"
+                                            "$ref": "#/definitions/internal_application_web_plan.PlanDTO"
                                         }
                                     }
                                 }
@@ -1325,13 +1325,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1362,13 +1362,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_plan.PlanDTO"
+                                            "$ref": "#/definitions/internal_application_web_plan.PlanDTO"
                                         }
                                     }
                                 }
@@ -1378,7 +1378,7 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1409,7 +1409,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_plan.PlanInputDTO"
+                            "$ref": "#/definitions/internal_application_web_plan.PlanInputDTO"
                         }
                     }
                 ],
@@ -1419,13 +1419,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_plan.PlanDTO"
+                                            "$ref": "#/definitions/internal_application_web_plan.PlanDTO"
                                         }
                                     }
                                 }
@@ -1435,19 +1435,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1474,13 +1474,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1534,13 +1534,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_product.PaginatedProductResponse"
+                                            "$ref": "#/definitions/internal_application_web_product.PaginatedProductResponse"
                                         }
                                     }
                                 }
@@ -1550,7 +1550,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1574,7 +1574,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_product.ProductInputDTO"
+                            "$ref": "#/definitions/internal_application_web_product.ProductInputDTO"
                         }
                     }
                 ],
@@ -1584,13 +1584,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_product.ProductDTO"
+                                            "$ref": "#/definitions/internal_application_web_product.ProductDTO"
                                         }
                                     }
                                 }
@@ -1600,13 +1600,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1637,13 +1637,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_product.ProductDTO"
+                                            "$ref": "#/definitions/internal_application_web_product.ProductDTO"
                                         }
                                     }
                                 }
@@ -1653,7 +1653,7 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1684,7 +1684,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_product.ProductInputDTO"
+                            "$ref": "#/definitions/internal_application_web_product.ProductInputDTO"
                         }
                     }
                 ],
@@ -1694,13 +1694,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_product.ProductDTO"
+                                            "$ref": "#/definitions/internal_application_web_product.ProductDTO"
                                         }
                                     }
                                 }
@@ -1710,19 +1710,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1749,13 +1749,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1803,13 +1803,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_subscription.PaginatedSubscriptionResponse"
+                                            "$ref": "#/definitions/internal_application_web_subscription.PaginatedSubscriptionResponse"
                                         }
                                     }
                                 }
@@ -1819,7 +1819,7 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1843,7 +1843,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_subscription.SubscriptionInputDTO"
+                            "$ref": "#/definitions/internal_application_web_subscription.SubscriptionInputDTO"
                         }
                     }
                 ],
@@ -1853,13 +1853,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_subscription.SubscriptionDTO"
+                                            "$ref": "#/definitions/internal_application_web_subscription.SubscriptionDTO"
                                         }
                                     }
                                 }
@@ -1869,13 +1869,13 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1906,13 +1906,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_subscription.SubscriptionDTO"
+                                            "$ref": "#/definitions/internal_application_web_subscription.SubscriptionDTO"
                                         }
                                     }
                                 }
@@ -1922,7 +1922,7 @@ const docTemplate = `{
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -1953,7 +1953,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_subscription.SubscriptionInputDTO"
+                            "$ref": "#/definitions/internal_application_web_subscription.SubscriptionInputDTO"
                         }
                     }
                 ],
@@ -1963,13 +1963,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_subscription.SubscriptionDTO"
+                                            "$ref": "#/definitions/internal_application_web_subscription.SubscriptionDTO"
                                         }
                                     }
                                 }
@@ -1979,19 +1979,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2018,13 +2018,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2050,7 +2050,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_domain_user_model.CreateUserInput"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_domain_user_model.CreateUserInput"
                         }
                     }
                 ],
@@ -2099,7 +2099,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2107,7 +2107,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/internal_web_tenantuser.TenantUserDTO"
+                                                "$ref": "#/definitions/internal_application_web_tenantuser.TenantUserDTO"
                                             }
                                         }
                                     }
@@ -2118,13 +2118,13 @@ const docTemplate = `{
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2148,7 +2148,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_tenantuser.TenantUserInputDTO"
+                            "$ref": "#/definitions/internal_application_web_tenantuser.TenantUserInputDTO"
                         }
                     }
                 ],
@@ -2158,13 +2158,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_tenantuser.TenantUserDTO"
+                                            "$ref": "#/definitions/internal_application_web_tenantuser.TenantUserDTO"
                                         }
                                     }
                                 }
@@ -2174,19 +2174,19 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2217,13 +2217,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_tenantuser.TenantUserDTO"
+                                            "$ref": "#/definitions/internal_application_web_tenantuser.TenantUserDTO"
                                         }
                                     }
                                 }
@@ -2233,13 +2233,13 @@ const docTemplate = `{
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2270,7 +2270,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_web_tenantuser.UpdateTenantUserInputDTO"
+                            "$ref": "#/definitions/internal_application_web_tenantuser.UpdateTenantUserInputDTO"
                         }
                     }
                 ],
@@ -2280,13 +2280,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/internal_web_tenantuser.TenantUserDTO"
+                                            "$ref": "#/definitions/internal_application_web_tenantuser.TenantUserDTO"
                                         }
                                     }
                                 }
@@ -2296,25 +2296,25 @@ const docTemplate = `{
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2341,19 +2341,19 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.Response"
+                            "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response"
                         }
                     }
                 }
@@ -2361,7 +2361,27 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "github_com_joaofilippe_subclub_internal_domain_user_model.CreateUserInput": {
+        "github_com_joaofilippe_driploop-club-api_internal_application_web_common.ErrorDetail": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_joaofilippe_driploop-club-api_internal_application_web_common.Response": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "error": {
+                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_application_web_common.ErrorDetail"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_joaofilippe_driploop-club-api_internal_domain_user_model.CreateUserInput": {
             "type": "object",
             "properties": {
                 "email": {
@@ -2371,14 +2391,14 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "role": {
-                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_domain_user_model.UserRole"
+                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserRole"
                 },
                 "type": {
-                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_domain_user_model.UserType"
+                    "$ref": "#/definitions/github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserType"
                 }
             }
         },
-        "github_com_joaofilippe_subclub_internal_domain_user_model.UserRole": {
+        "github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserRole": {
             "type": "string",
             "enum": [
                 "admin",
@@ -2389,7 +2409,7 @@ const docTemplate = `{
                 "UserRoleOperations"
             ]
         },
-        "github_com_joaofilippe_subclub_internal_domain_user_model.UserType": {
+        "github_com_joaofilippe_driploop-club-api_internal_domain_user_model.UserType": {
             "type": "string",
             "enum": [
                 "individual",
@@ -2402,27 +2422,7 @@ const docTemplate = `{
                 "UserTypeSystem"
             ]
         },
-        "github_com_joaofilippe_subclub_internal_web_common.ErrorDetail": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "github_com_joaofilippe_subclub_internal_web_common.Response": {
-            "type": "object",
-            "properties": {
-                "data": {},
-                "error": {
-                    "$ref": "#/definitions/github_com_joaofilippe_subclub_internal_web_common.ErrorDetail"
-                },
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "internal_web_account.AccountDTO": {
+        "internal_application_web_account.AccountDTO": {
             "type": "object",
             "properties": {
                 "accountPlanId": {
@@ -2460,7 +2460,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_account.AccountInputDTO": {
+        "internal_application_web_account.AccountInputDTO": {
             "type": "object",
             "properties": {
                 "accountPlanId": {
@@ -2480,7 +2480,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_account.UpdateAccountInputDTO": {
+        "internal_application_web_account.UpdateAccountInputDTO": {
             "type": "object",
             "properties": {
                 "accountPlanId": {
@@ -2506,7 +2506,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_accountplan.AccountPlanDTO": {
+        "internal_application_web_accountplan.AccountPlanDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2538,7 +2538,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_accountplan.AccountPlanInputDTO": {
+        "internal_application_web_accountplan.AccountPlanInputDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2564,7 +2564,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_auth.AccountInfoDTO": {
+        "internal_application_web_auth.AccountInfoDTO": {
             "type": "object",
             "properties": {
                 "name": {
@@ -2575,7 +2575,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_auth.LoginRequestDTO": {
+        "internal_application_web_auth.LoginRequestDTO": {
             "type": "object",
             "properties": {
                 "email": {
@@ -2586,7 +2586,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_auth.LookupRequestDTO": {
+        "internal_application_web_auth.LookupRequestDTO": {
             "type": "object",
             "properties": {
                 "email": {
@@ -2594,7 +2594,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_auth.TokenResponseDTO": {
+        "internal_application_web_auth.TokenResponseDTO": {
             "type": "object",
             "properties": {
                 "token": {
@@ -2602,7 +2602,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_auth.UsernameLoginRequestDTO": {
+        "internal_application_web_auth.UsernameLoginRequestDTO": {
             "type": "object",
             "properties": {
                 "account_slug": {
@@ -2616,7 +2616,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_customer.AddressDTO": {
+        "internal_application_web_customer.AddressDTO": {
             "type": "object",
             "properties": {
                 "city": {
@@ -2642,14 +2642,14 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_customer.CustomerDTO": {
+        "internal_application_web_customer.CustomerDTO": {
             "type": "object",
             "properties": {
                 "active": {
                     "type": "boolean"
                 },
                 "address": {
-                    "$ref": "#/definitions/internal_web_customer.AddressDTO"
+                    "$ref": "#/definitions/internal_application_web_customer.AddressDTO"
                 },
                 "createdAt": {
                     "type": "string"
@@ -2671,14 +2671,14 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_customer.CustomerInputDTO": {
+        "internal_application_web_customer.CustomerInputDTO": {
             "type": "object",
             "properties": {
                 "active": {
                     "type": "boolean"
                 },
                 "address": {
-                    "$ref": "#/definitions/internal_web_customer.AddressDTO"
+                    "$ref": "#/definitions/internal_application_web_customer.AddressDTO"
                 },
                 "document": {
                     "type": "string"
@@ -2694,13 +2694,13 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_customer.PaginatedCustomerResponse": {
+        "internal_application_web_customer.PaginatedCustomerResponse": {
             "type": "object",
             "properties": {
                 "items": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/internal_web_customer.CustomerDTO"
+                        "$ref": "#/definitions/internal_application_web_customer.CustomerDTO"
                     }
                 },
                 "totalCount": {
@@ -2708,7 +2708,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_module.ModuleDTO": {
+        "internal_application_web_module.ModuleDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2725,7 +2725,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_module.ModuleInputDTO": {
+        "internal_application_web_module.ModuleInputDTO": {
             "type": "object",
             "properties": {
                 "name": {
@@ -2733,7 +2733,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_module.UpdateModuleInputDTO": {
+        "internal_application_web_module.UpdateModuleInputDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2744,13 +2744,13 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_plan.PaginatedPlanResponse": {
+        "internal_application_web_plan.PaginatedPlanResponse": {
             "type": "object",
             "properties": {
                 "items": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/internal_web_plan.PlanDTO"
+                        "$ref": "#/definitions/internal_application_web_plan.PlanDTO"
                     }
                 },
                 "totalCount": {
@@ -2758,7 +2758,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_plan.PlanDTO": {
+        "internal_application_web_plan.PlanDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2796,7 +2796,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_plan.PlanInputDTO": {
+        "internal_application_web_plan.PlanInputDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2828,13 +2828,13 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_product.PaginatedProductResponse": {
+        "internal_application_web_product.PaginatedProductResponse": {
             "type": "object",
             "properties": {
                 "items": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/internal_web_product.ProductDTO"
+                        "$ref": "#/definitions/internal_application_web_product.ProductDTO"
                     }
                 },
                 "totalCount": {
@@ -2842,7 +2842,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_product.ProductDTO": {
+        "internal_application_web_product.ProductDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2874,7 +2874,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_product.ProductInputDTO": {
+        "internal_application_web_product.ProductInputDTO": {
             "type": "object",
             "properties": {
                 "active": {
@@ -2900,13 +2900,13 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_subscription.PaginatedSubscriptionResponse": {
+        "internal_application_web_subscription.PaginatedSubscriptionResponse": {
             "type": "object",
             "properties": {
                 "items": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/internal_web_subscription.SubscriptionDTO"
+                        "$ref": "#/definitions/internal_application_web_subscription.SubscriptionDTO"
                     }
                 },
                 "totalCount": {
@@ -2914,7 +2914,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_subscription.SubscriptionDTO": {
+        "internal_application_web_subscription.SubscriptionDTO": {
             "type": "object",
             "properties": {
                 "createdAt": {
@@ -2955,7 +2955,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_subscription.SubscriptionInputDTO": {
+        "internal_application_web_subscription.SubscriptionInputDTO": {
             "type": "object",
             "properties": {
                 "customerId": {
@@ -2981,7 +2981,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_tenantuser.TenantUserDTO": {
+        "internal_application_web_tenantuser.TenantUserDTO": {
             "type": "object",
             "properties": {
                 "createdAt": {
@@ -3007,7 +3007,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_tenantuser.TenantUserInputDTO": {
+        "internal_application_web_tenantuser.TenantUserInputDTO": {
             "type": "object",
             "properties": {
                 "email": {
@@ -3027,7 +3027,7 @@ const docTemplate = `{
                 }
             }
         },
-        "internal_web_tenantuser.UpdateTenantUserInputDTO": {
+        "internal_application_web_tenantuser.UpdateTenantUserInputDTO": {
             "type": "object",
             "properties": {
                 "name": {
@@ -3047,8 +3047,8 @@ var SwaggerInfo = &swag.Spec{
 	Host:             "localhost:8080",
 	BasePath:         "/",
 	Schemes:          []string{},
-	Title:            "SubClub API",
-	Description:      "Backend application for SubClub",
+	Title:            "Drip Loop API",
+	Description:      "Backend application for Drip Loop",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

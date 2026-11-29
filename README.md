@@ -1,6 +1,6 @@
-# SubClub
+# Drip Loop
 
-SubClub is a subscription management application built with Go. It provides a robust API server using Echo and a versatile CLI using Cobra.
+Drip Loop is a subscription management application built with Go. It provides a robust API server using Echo and a versatile CLI using Cobra.
 
 ## Prerequisites
 
@@ -14,8 +14,8 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/joaofilippe/subclub.git
-   cd subclub
+   git clone https://github.com/joaofilippe/driploop-club-api.git
+   cd driploop-club-api
    ```
 
 2. **Install dependencies:**
@@ -89,7 +89,7 @@ This data is generated using the `gofakeit` library via a central utility in `in
 Este projeto segue o layout padrão de projetos Go (Standard Go Project Layout). Abaixo está a descrição da finalidade de cada diretório:
 
 - **`/cmd`**: Ponto de entrada das aplicações deste projeto. O código aqui deve conter apenas a função `main` e chamar o código localizado em `/internal`.
-  - Exemplo: `/cmd/subclub/main.go` 
+  - Exemplo: `/cmd/driploop/main.go` 
 - **`/internal`**: Código privado da aplicação e bibliotecas. O código neste diretório não pode ser importado por outros projetos. É aqui que a lógica de negócio reside.
 - **`/api`**: Especificações da API (OpenAPI/Swagger) e definições de esquema.
 - **`/configs`**: Modelos de arquivos de configuração ou configs padrão.

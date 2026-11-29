@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/joaofilippe/subclub/ent/enttest"
-	"github.com/joaofilippe/subclub/internal/config"
+	"github.com/joaofilippe/driploop-club-api/ent/enttest"
+	"github.com/joaofilippe/driploop-club-api/internal/config"
 	_ "modernc.org/sqlite"
 )
 

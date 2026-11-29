@@ -8,8 +8,8 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/joaofilippe/subclub/ent/customer"
-	"github.com/joaofilippe/subclub/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/customer"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
 )
 
 // CustomerDelete is the builder for deleting a Customer entity.

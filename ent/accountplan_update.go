@@ -11,10 +11,10 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/account"
-	"github.com/joaofilippe/subclub/ent/accountplan"
-	"github.com/joaofilippe/subclub/ent/module"
-	"github.com/joaofilippe/subclub/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
+	"github.com/joaofilippe/driploop-club-api/ent/accountplan"
+	"github.com/joaofilippe/driploop-club-api/ent/module"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
 )
 
 // AccountPlanUpdate is the builder for updating AccountPlan entities.

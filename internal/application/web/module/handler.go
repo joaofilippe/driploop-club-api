@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
-	domain "github.com/joaofilippe/subclub/internal/domain/module"
-	"github.com/joaofilippe/subclub/internal/domain/module/model"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
+	domain "github.com/joaofilippe/driploop-club-api/internal/domain/module"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
 )
 
 type ModuleHandler struct {

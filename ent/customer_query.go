@@ -13,9 +13,9 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/customer"
-	"github.com/joaofilippe/subclub/ent/predicate"
-	"github.com/joaofilippe/subclub/ent/subscription"
+	"github.com/joaofilippe/driploop-club-api/ent/customer"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/subscription"
 )
 
 // CustomerQuery is the builder for querying Customer entities.

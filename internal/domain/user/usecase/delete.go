@@ -3,7 +3,7 @@ package usecase
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user"
 )
 
 type DeleteUserUseCase struct {

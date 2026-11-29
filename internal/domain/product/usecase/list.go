@@ -3,8 +3,8 @@ package usecase
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/product"
-	"github.com/joaofilippe/subclub/internal/domain/product/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/product"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/product/model"
 )
 
 type ListProductsUseCase struct {

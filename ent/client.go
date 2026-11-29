@@ -10,22 +10,22 @@ import (
 	"reflect"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/migrate"
+	"github.com/joaofilippe/driploop-club-api/ent/migrate"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
-	"github.com/joaofilippe/subclub/ent/account"
-	"github.com/joaofilippe/subclub/ent/accountdomain"
-	"github.com/joaofilippe/subclub/ent/accountplan"
-	"github.com/joaofilippe/subclub/ent/customer"
-	"github.com/joaofilippe/subclub/ent/module"
-	"github.com/joaofilippe/subclub/ent/plan"
-	"github.com/joaofilippe/subclub/ent/product"
-	"github.com/joaofilippe/subclub/ent/subscription"
-	"github.com/joaofilippe/subclub/ent/systemuser"
-	"github.com/joaofilippe/subclub/ent/user"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
+	"github.com/joaofilippe/driploop-club-api/ent/accountdomain"
+	"github.com/joaofilippe/driploop-club-api/ent/accountplan"
+	"github.com/joaofilippe/driploop-club-api/ent/customer"
+	"github.com/joaofilippe/driploop-club-api/ent/module"
+	"github.com/joaofilippe/driploop-club-api/ent/plan"
+	"github.com/joaofilippe/driploop-club-api/ent/product"
+	"github.com/joaofilippe/driploop-club-api/ent/subscription"
+	"github.com/joaofilippe/driploop-club-api/ent/systemuser"
+	"github.com/joaofilippe/driploop-club-api/ent/user"
 )
 
 // Client is the client that holds all ent builders.

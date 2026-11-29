@@ -3,8 +3,8 @@ package usecase
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/user"
-	"github.com/joaofilippe/subclub/internal/domain/user/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
 )
 
 type GetUsersByTypeUseCase struct {

@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "SubClub API",
-    "_postman_id": "subclub-api-collection",
-    "description": "Collection completa da API SubClub.\n\n**Envelope de resposta padrão:**\n```json\n{ \"message\": \"...\", \"data\": {}, \"error\": {} }\n```\nSucesso popula `data`; erro popula `error`. Apenas um dos dois estará presente.\n\n**Fluxo de autenticação:**\n- `Auth / Login (email)` — envia email + password. Se o email pertencer a um único tenant, retorna token direto. Se retornar 409, use o fluxo abaixo.\n- `Auth / Login (username + slug)` — fallback quando o email aparece em múltiplos tenants.\n\n**Fluxo de setup recomendado:**\n1. `Auth / Login (email)` com adm@adm.com → `adminToken` salvo automaticamente\n2. `Account Plans / Create` → `accountPlanId` salvo automaticamente\n3. `Accounts / Create` → `accountId` salvo automaticamente\n4. `Auth / Login (email) — Demo Tenant` → `tenantToken` salvo automaticamente\n5. Use as rotas de Customers, Plans, Products e Subscriptions — IDs são salvos nos creates",
+    "name": "Drip Loop API",
+    "_postman_id": "driploop-api-collection",
+    "description": "Collection completa da API Drip Loop.\n\n**Envelope de resposta padrão:**\n```json\n{ \"message\": \"...\", \"data\": {}, \"error\": {} }\n```\nSucesso popula `data`; erro popula `error`. Apenas um dos dois estará presente.\n\n**Fluxo de autenticação:**\n- `Auth / Login (email)` — envia email + password. Se o email pertencer a um único tenant, retorna token direto. Se retornar 409, use o fluxo abaixo.\n- `Auth / Login (username + slug)` — fallback quando o email aparece em múltiplos tenants.\n\n**Fluxo de setup recomendado:**\n1. `Auth / Login (email)` com adm@adm.com → `adminToken` salvo automaticamente\n2. `Account Plans / Create` → `accountPlanId` salvo automaticamente\n3. `Accounts / Create` → `accountId` salvo automaticamente\n4. `Auth / Login (email) — Demo Tenant` → `tenantToken` salvo automaticamente\n5. Use as rotas de Customers, Plans, Products e Subscriptions — IDs são salvos nos creates",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -165,7 +165,7 @@
     },
     {
       "name": "Account Plans",
-      "description": "Planos de assinatura do SubClub (o que as accounts contratam). Requer token admin.",
+      "description": "Planos de assinatura do Drip Loop (o que as accounts contratam). Requer token admin.",
       "item": [
         {
           "name": "Create Account Plan",
@@ -297,7 +297,7 @@
     },
     {
       "name": "Accounts",
-      "description": "Clients do SubClub (tenants). Requer token admin.",
+      "description": "Clients do Drip Loop (tenants). Requer token admin.",
       "item": [
         {
           "name": "Create Account",
@@ -558,7 +558,7 @@
     },
     {
       "name": "System Users",
-      "description": "Usuários administrativos da plataforma SubClub. Requer token admin.",
+      "description": "Usuários administrativos da plataforma Drip Loop. Requer token admin.",
       "item": [
         {
           "name": "Create System User",
@@ -583,7 +583,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"operador@subclub.com\",\n  \"password\": \"senha123\",\n  \"type\": \"individual\",\n  \"role\": \"admin\"\n}"
+              "raw": "{\n  \"email\": \"operador@driploop.com\",\n  \"password\": \"senha123\",\n  \"type\": \"individual\",\n  \"role\": \"admin\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/v1/system-users", "host": ["{{baseUrl}}"], "path": ["v1", "system-users"] }
           }

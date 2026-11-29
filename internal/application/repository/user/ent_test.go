@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joaofilippe/subclub/ent/enttest"
-	repository "github.com/joaofilippe/subclub/internal/application/repository/user"
-	userdomain "github.com/joaofilippe/subclub/internal/domain/user"
-	"github.com/joaofilippe/subclub/internal/domain/user/model"
-	"github.com/joaofilippe/subclub/internal/test/faker"
+	"github.com/joaofilippe/driploop-club-api/ent/enttest"
+	repository "github.com/joaofilippe/driploop-club-api/internal/application/repository/user"
+	userdomain "github.com/joaofilippe/driploop-club-api/internal/domain/user"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/user/model"
+	"github.com/joaofilippe/driploop-club-api/internal/test/faker"
 	_ "modernc.org/sqlite"
 )
 

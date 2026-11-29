@@ -3,7 +3,7 @@ package subscription
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/subscription/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/subscription/model"
 )
 
 type Repository interface {

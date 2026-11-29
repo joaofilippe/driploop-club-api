@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
-	"github.com/joaofilippe/subclub/internal/domain/auth/usecase"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/auth/usecase"
 )
 
 type AuthService struct {

@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/accountplan"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan/model"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan/usecase"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/usecase"
 )
 
 type AccountPlanService struct {

@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	modulemodel "github.com/joaofilippe/subclub/internal/domain/module/model"
+	modulemodel "github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
 )
 
 type AccountPlan struct {

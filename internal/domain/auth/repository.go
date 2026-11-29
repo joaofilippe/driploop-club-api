@@ -3,7 +3,7 @@ package auth
 import (
 	"context"
 
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
 )
 
 // TenantRepository abstracts per-tenant user lookups needed for authentication.

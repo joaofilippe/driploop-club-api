@@ -1,10 +1,10 @@
 package server
 
 import (
-	_ "github.com/joaofilippe/subclub/docs"
-	"github.com/joaofilippe/subclub/internal/infra/database"
-	"github.com/joaofilippe/subclub/internal/infra/middleware"
-	"github.com/joaofilippe/subclub/internal/application/web"
+	_ "github.com/joaofilippe/driploop-club-api/docs"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/database"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/middleware"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web"
 	"github.com/labstack/echo/v4"
 	echoSwagger "github.com/swaggo/echo-swagger"
 )

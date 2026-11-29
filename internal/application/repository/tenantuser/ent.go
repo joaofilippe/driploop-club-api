@@ -5,11 +5,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	entuser "github.com/joaofilippe/subclub/ent/user"
-	tenantuserdomain "github.com/joaofilippe/subclub/internal/domain/tenantuser"
-	"github.com/joaofilippe/subclub/internal/domain/tenantuser/model"
-	"github.com/joaofilippe/subclub/internal/infra/tenantctx"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entuser "github.com/joaofilippe/driploop-club-api/ent/user"
+	tenantuserdomain "github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser/model"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/tenantctx"
 )
 
 type TenantUserEntRepository struct {

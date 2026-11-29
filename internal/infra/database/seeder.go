@@ -5,10 +5,10 @@ import (
 	"log"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent"
-	"github.com/joaofilippe/subclub/ent/systemuser"
-	"github.com/joaofilippe/subclub/internal/config"
-	"github.com/joaofilippe/subclub/internal/test/faker"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	"github.com/joaofilippe/driploop-club-api/ent/systemuser"
+	"github.com/joaofilippe/driploop-club-api/internal/config"
+	"github.com/joaofilippe/driploop-club-api/internal/test/faker"
 	"golang.org/x/crypto/bcrypt"
 )
 

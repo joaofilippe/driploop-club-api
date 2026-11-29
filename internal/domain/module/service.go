@@ -3,7 +3,7 @@ package module
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/internal/domain/module/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
 )
 
 type Service interface {

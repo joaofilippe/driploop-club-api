@@ -1,6 +1,6 @@
 # Camada Web (HTTP)
 
-Este documento descreve como a camada HTTP do SubClub é organizada e como suas peças se conectam.
+Este documento descreve como a camada HTTP do Drip Loop é organizada e como suas peças se conectam.
 
 ---
 
@@ -115,7 +115,7 @@ Essa separação garante que mudanças em rotas não afetam a configuração do 
 ## Fluxo de inicialização
 
 ```
-cmd/subclub/application.go
+cmd/driploop/application.go
     │
     ├── application.New(db)          → instancia services e repositories
     │
@@ -209,4 +209,4 @@ common.Error(c, http.StatusBadRequest, "mensagem de erro")
 - Todos os handlers HTTP devem conter anotações Swag completas e atualizadas (`// @Summary`, `// @Description`, `// @Tags`, `// @Accept`, `// @Produce`, `// @Param`, `// @Success`, `// @Failure`, `// @Router`).
 - Sempre que um endpoint for criado ou alterado (rota, método, payload ou response):
   1. Execute `make swagger` para regenerar `docs/docs.go`, `docs/swagger.json` e `docs/swagger.yaml`.
-  2. Atualize a collection `docs/subclub.postman_collection.json` para mantê-la em sincronia com o código.
+  2. Atualize a collection `docs/driploop.postman_collection.json` para mantê-la em sincronia com o código.

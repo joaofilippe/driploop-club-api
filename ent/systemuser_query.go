@@ -12,8 +12,8 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/predicate"
-	"github.com/joaofilippe/subclub/ent/systemuser"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/systemuser"
 )
 
 // SystemUserQuery is the builder for querying SystemUser entities.

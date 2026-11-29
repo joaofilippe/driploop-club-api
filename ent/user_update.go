@@ -11,8 +11,8 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/joaofilippe/subclub/ent/predicate"
-	"github.com/joaofilippe/subclub/ent/user"
+	"github.com/joaofilippe/driploop-club-api/ent/predicate"
+	"github.com/joaofilippe/driploop-club-api/ent/user"
 )
 
 // UserUpdate is the builder for updating User entities.

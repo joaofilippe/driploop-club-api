@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan"
-	"github.com/joaofilippe/subclub/internal/domain/accountplan/model"
-	modulemodel "github.com/joaofilippe/subclub/internal/domain/module/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountplan/model"
+	modulemodel "github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
 )
 
 type CreateAccountPlanUseCase struct {

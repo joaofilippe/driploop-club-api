@@ -6,9 +6,9 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
-	domain "github.com/joaofilippe/subclub/internal/domain/tenantuser"
-	"github.com/joaofilippe/subclub/internal/domain/tenantuser/model"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
+	domain "github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/tenantuser/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
 )
 
 type TenantUserHandler struct {

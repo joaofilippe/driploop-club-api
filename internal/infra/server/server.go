@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/joaofilippe/subclub/internal/infra/database"
-	"github.com/joaofilippe/subclub/internal/infra/middleware"
-	"github.com/joaofilippe/subclub/internal/application/web"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/database"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/middleware"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web"
 	"github.com/labstack/echo/v4"
 	echoMiddleware "github.com/labstack/echo/v4/middleware"
 )

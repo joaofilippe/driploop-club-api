@@ -11,9 +11,9 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/customer"
-	"github.com/joaofilippe/subclub/ent/schema"
-	"github.com/joaofilippe/subclub/ent/subscription"
+	"github.com/joaofilippe/driploop-club-api/ent/customer"
+	"github.com/joaofilippe/driploop-club-api/ent/schema"
+	"github.com/joaofilippe/driploop-club-api/ent/subscription"
 )
 
 // CustomerCreate is the builder for creating a Customer entity.

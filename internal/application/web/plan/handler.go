@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
-	domain "github.com/joaofilippe/subclub/internal/domain/plan"
-	"github.com/joaofilippe/subclub/internal/domain/plan/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
+	domain "github.com/joaofilippe/driploop-club-api/internal/domain/plan"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/plan/model"
 )
 
 type PlanDTO struct {

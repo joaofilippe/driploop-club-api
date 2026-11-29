@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/internal/domain/module"
-	"github.com/joaofilippe/subclub/internal/domain/module/model"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/module/model"
 )
 
 type CreateModuleUseCase struct {

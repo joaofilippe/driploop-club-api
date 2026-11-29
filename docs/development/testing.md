@@ -1,6 +1,6 @@
 # Padrões de Testes em Go
 
-Este documento define as convenções de escrita, organização e execução de testes no SubClub.
+Este documento define as convenções de escrita, organização e execução de testes no Drip Loop.
 
 ---
 

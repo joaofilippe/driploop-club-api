@@ -3,9 +3,9 @@ package repository
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/ent"
-	entaccountdomain "github.com/joaofilippe/subclub/ent/accountdomain"
-	"github.com/joaofilippe/subclub/internal/domain/accountdomain"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entaccountdomain "github.com/joaofilippe/driploop-club-api/ent/accountdomain"
+	"github.com/joaofilippe/driploop-club-api/internal/domain/accountdomain"
 )
 
 type AccountDomainEntRepository struct {

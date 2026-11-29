@@ -3,8 +3,8 @@ package database
 import (
 	"context"
 
-	"github.com/joaofilippe/subclub/ent"
-	entmigrate "github.com/joaofilippe/subclub/ent/migrate"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	entmigrate "github.com/joaofilippe/driploop-club-api/ent/migrate"
 	entsqlschema "entgo.io/ent/dialect/sql/schema"
 )
 

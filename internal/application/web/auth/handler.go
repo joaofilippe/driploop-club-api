@@ -6,9 +6,9 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	authdomain "github.com/joaofilippe/subclub/internal/domain/auth"
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
+	authdomain "github.com/joaofilippe/driploop-club-api/internal/domain/auth"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
 )
 
 type AuthHandler struct {

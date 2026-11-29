@@ -6,7 +6,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	authmodel "github.com/joaofilippe/subclub/internal/domain/auth/model"
+	authmodel "github.com/joaofilippe/driploop-club-api/internal/domain/auth/model"
 )
 
 type Claims struct {

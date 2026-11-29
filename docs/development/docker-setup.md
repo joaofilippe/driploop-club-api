@@ -75,7 +75,7 @@ Adicionada configuração "Attach to Docker" para debug remoto.
         - Host: `db`
         - Username: `user`
         - Password: `password`
-        - Maintenance DB: `subclub`
+        - Maintenance DB: `driploop`
         - SSL Mode: `Disable`
 
 4.**Desenvolvimento**:

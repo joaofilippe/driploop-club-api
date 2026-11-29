@@ -9,8 +9,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/stdlib"
-	"github.com/joaofilippe/subclub/ent"
-	"github.com/joaofilippe/subclub/ent/account"
+	"github.com/joaofilippe/driploop-club-api/ent"
+	"github.com/joaofilippe/driploop-club-api/ent/account"
 	entsql "entgo.io/ent/dialect/sql"
 	"golang.org/x/crypto/bcrypt"
 )

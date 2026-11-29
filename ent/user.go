@@ -10,7 +10,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/google/uuid"
-	"github.com/joaofilippe/subclub/ent/user"
+	"github.com/joaofilippe/driploop-club-api/ent/user"
 )
 
 // User is the model entity for the User schema.

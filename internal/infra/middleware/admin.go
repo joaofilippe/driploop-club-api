@@ -7,9 +7,9 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/labstack/echo/v4"
 
-	authusecase "github.com/joaofilippe/subclub/internal/domain/auth/usecase"
-	"github.com/joaofilippe/subclub/internal/infra/authctx"
-	"github.com/joaofilippe/subclub/internal/application/web/common"
+	authusecase "github.com/joaofilippe/driploop-club-api/internal/domain/auth/usecase"
+	"github.com/joaofilippe/driploop-club-api/internal/infra/authctx"
+	"github.com/joaofilippe/driploop-club-api/internal/application/web/common"
 )
 
 // RequireAdminMiddleware validates the JWT and rejects requests whose role
