@@ -90,8 +90,19 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 		return
 	}
 
+	if _, err := client.AccountDomain.Create().
+		SetID(uuid.New()).
+		SetDomain("demo.com").
+		SetAccountID(demoAcc.ID).
+		Save(ctx); err != nil {
+		log.Printf("[Seeder] Failed to seed demo account domain: %v\n", err)
+	}
+
 	if err := manager.CreateTenantOwner(ctx, demoAcc.ID.String(), "admin@demo.com", "Demo", "admin", "12345678"); err != nil {
 		log.Printf("[Seeder] Failed to create demo tenant owner: %v\n", err)
+	}
+	if err := manager.CreateTenantUser(ctx, demoAcc.ID.String(), "joao@gmail.com", "João Gmail", "joao.gmail", "12345678", "operations"); err != nil {
+		log.Printf("[Seeder] Failed to create demo generic email user: %v\n", err)
 	}
 
 	// Demot Account
@@ -116,11 +127,25 @@ func SeedAll(ctx context.Context, client *ent.Client, cfg *config.Config, manage
 		return
 	}
 
+	if _, err := client.AccountDomain.Create().
+		SetID(uuid.New()).
+		SetDomain("demot.com").
+		SetAccountID(demotAcc.ID).
+		Save(ctx); err != nil {
+		log.Printf("[Seeder] Failed to seed demot account domain: %v\n", err)
+	}
+
 	if err := manager.CreateTenantOwner(ctx, demotAcc.ID.String(), "admin@demot.com", "Demot", "admin", "12345678"); err != nil {
 		log.Printf("[Seeder] Failed to create demot tenant owner: %v\n", err)
 	}
+	if err := manager.CreateTenantUser(ctx, demotAcc.ID.String(), "joao@gmail.com", "João Gmail", "joao.gmail", "12345678", "operations"); err != nil {
+		log.Printf("[Seeder] Failed to create demot gmail user: %v\n", err)
+	}
+	if err := manager.CreateTenantUser(ctx, demotAcc.ID.String(), "maria@outlook.com", "Maria Outlook", "maria.outlook", "12345678", "operations"); err != nil {
+		log.Printf("[Seeder] Failed to create demot outlook user: %v\n", err)
+	}
 
-	log.Println("[Seeder] Done! Admin: adm@adm.com / 12345678 | Tenant: admin@demo.com / 12345678 | Demot: admin@demot.com / 12345678")
+	log.Println("[Seeder] Done! Admin: adm@adm.com / 12345678 | Tenant: admin@demo.com / 12345678 | Demot: admin@demot.com / 12345678 | Generic: joao@gmail.com, maria@outlook.com / 12345678")
 }
 
 // SeedTenant seeds a newly provisioned tenant schema with demo data.

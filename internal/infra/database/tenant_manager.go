@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/joaofilippe/driploop-club-api/ent"
 	"github.com/joaofilippe/driploop-club-api/ent/account"
+	entuser "github.com/joaofilippe/driploop-club-api/ent/user"
 	entsql "entgo.io/ent/dialect/sql"
 	"golang.org/x/crypto/bcrypt"
 )
@@ -139,6 +140,11 @@ func (m *TenantClientManager) CreateTenantSchema(ctx context.Context, accountID 
 // CreateTenantOwner creates the first admin User inside the tenant schema.
 // The password is hashed with bcrypt before storing.
 func (m *TenantClientManager) CreateTenantOwner(ctx context.Context, accountID, email, name, username, password string) error {
+	return m.CreateTenantUser(ctx, accountID, email, name, username, password, string(entuser.RoleAdmin))
+}
+
+// CreateTenantUser creates a User with the given role inside the tenant schema.
+func (m *TenantClientManager) CreateTenantUser(ctx context.Context, accountID, email, name, username, password, role string) error {
 	tenantClient, err := m.GetOrCreate(accountID)
 	if err != nil {
 		return fmt.Errorf("get tenant client for %q: %w", accountID, err)
@@ -155,7 +161,7 @@ func (m *TenantClientManager) CreateTenantOwner(ctx context.Context, accountID, 
 		SetUsername(username).
 		SetEmail(email).
 		SetPassword(string(hash)).
-		SetRole("admin").
+		SetRole(entuser.Role(role)).
 		Save(ctx)
 	return err
 }
